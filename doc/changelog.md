@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.19.0] - December 2026
+
+The minimum PHP version is now 8.4. No feature removed, no option key renamed, no article or setting changed.
+
+### Changed
+- `Requires PHP` in `style.css` and `readme.txt` reads 8.4, in place of 8.0. WordPress refuses to install or update the theme on an older PHP and shows the reason on the Themes screen.
+- `phpcs.xml.dist` checks for PHP 8.4 and newer (`testVersion` `8.4-`), in place of 8.0 to 8.4.
+- `tests/schema-graph-test.php` no longer defines its own `array_is_list()`, because PHP has had one since 8.1.
+- A scan found no implicitly nullable parameter types, the pattern 8.4 deprecates, and no version checks for an older PHP, so no theme code needed a change.
+
+### Notes for owners
+- Check the PHP version your host runs before you update (Tools, Site Health, Info, Server). Ask the host to switch the site to 8.4 first.
+
 ## [2.18.25] - November 2026
 
 The content sync retries what failed. No feature removed, no option key renamed.
