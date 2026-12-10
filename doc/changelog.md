@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.20.0] - December 2026
+
+Raster images move to AVIF and WebP. No option key renamed, no setting removed.
+
+### Changed
+- Registry images are re-encoded on import (`ce_media_modernise()` in `inc/ce-media.php`). Photographs become AVIF when the server can encode it, then WebP; the `light` variant (scans, calligraphy) becomes WebP. Animated GIF, SVG, AVIF and WebP sources, and any image the server cannot encode, keep their original format. The `ce_media_formats` filter changes the order.
+- The hero verse is `assets/images/al-rahman-transparent.webp` (28 KB, from a 68 KB PNG), and `front-page.php` points to it.
+
+### Removed
+- `assets/images/al-rahman-transparent.png` and the unused `assets/images/al-rahman.png`.
+- `assets/images/ce-icon-source.png`, replaced by `ce-icon-source.webp` (lossless).
+
+### Unchanged
+- The favicons, app icons, admin menu icons and `screenshot.png` stay PNG or ICO, because browsers, phones and WordPress require those formats. Section 31 of `doc/ssot.md` lists them.
+- Images already in the Media Library keep their format.
+
 ## [2.19.1] - December 2026
 
 One article loses its box of outside links. No feature removed, no option key renamed.

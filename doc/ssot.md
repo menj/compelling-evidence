@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.19.1  
+**Version:** 2.20.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.19.1.zip v2.19.1   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.20.0.zip v2.20.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -345,7 +345,7 @@ Hard limits (measured in Chrome DevTools, throttled 4G):
 - CSS (all): < 110 KiB compressed
 - JS (all): < 25 KiB compressed
 - Fonts: < 180 KiB (6 files × ~30 KiB)
-- Hero image: < 150 KiB (PNG-8 with alpha)
+- Hero image: < 150 KiB (WebP with alpha; the verse is 28 KiB)
 
 ---
 
@@ -595,7 +595,7 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 
 **Registry.** `inc/articles/media.json` holds one entry per image: `source` (`wikimedia-commons`, `pexels`, `flickr`), `file`, `url` (original), `thumb`, `page` (source page), `author`, `license`, `license_url`, `alt`, `width`, `height`, optional `crop` as fractions `[left, top, right, bottom]`, `variant` (`photo` or `light`; `light` puts a scan or calligraphy on a paper panel), and `verified` (the date the licence was checked against the source). A figure cannot render without a registry entry, and the credit line (author, licence, source link) is built from the entry. Rules: Commons images are checked through the Commons API (`extmetadata`) for licence and author before registration; Flickr images must carry a Creative Commons or public-domain licence; Pexels images carry the Pexels licence. Every image needs alt text that describes what is seen.
 
-**Import.** `ce_media_import_pending()` copies registry images into the Media Library (three per admin page load, or all from Theme Options → Media → "Import pending images now"), applying any crop, and records ids in the `ce_media_attachments` option. Imported figures get srcset and lazy loading; until import, the figure loads the source thumbnail. Attachment meta: `_ce_media_key`, `_ce_media_source`, `_ce_media_license`.
+**Import.** `ce_media_import_pending()` copies registry images into the Media Library (three per admin page load, or all from Theme Options → Media → "Import pending images now"), applying any crop and then re-encoding the file with `ce_media_modernise()` (since 2.20.0: AVIF for photographs where the server can encode it, WebP for the `light` variant and as the fallback, the original format when neither can be made; the `ce_media_formats` filter sets the order), and records ids in the `ce_media_attachments` option. Imported figures get srcset and lazy loading; until import, the figure loads the source thumbnail. Attachment meta: `_ce_media_key`, `_ce_media_source`, `_ce_media_license`.
 
 **Diagrams.** SVGs use classes only (`dg-box`, `dg-title`, `dg-text`, `dg-ref`, `dg-label`, `dg-line`, `dg-step`, `dg-bar`), styled in `assets/css/ce-media.css` from the theme's colour tokens, so they follow Theme Options → Colors. Each carries `<title>` and `<desc>`. Every claim in a diagram or table must already appear in the article's own text; visuals summarise, they never add facts.
 
@@ -718,6 +718,8 @@ Owner decisions, copied word for word from `.claude/CLAUDE.md`:
 Article anatomy (since 2.18.10): a next step on these pages is only ever keep reading, check the sources, the quiz or a journey, or ask a question. No price, buy button or sales wording. The byline shows only when the Identity tab has an author name.
 
 Browser icons (since 2.18.13, at the owner's request of 2026-11-05: "make sure you have favicon too"): every icon is rendered from `assets/images/ce-icon.svg`. Until the owner sets a Site Icon, the theme serves its own set and answers `/favicon.ico`; a Site Icon set by the owner always wins (`ce_owner_site_icon()`).
+
+Image formats (since 2.20.0, owner request of 2026-12-10: "images should be in either AVIF or WEBP format, depending on type and suitability" and "remove the old images which are neither of these formats"): raster images are AVIF for photographs and WebP for line art, scans and graphics with transparency. SVG stays, because it is vector. These files stay PNG or ICO because browsers, phones and WordPress require those formats: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `ce-admin-icon-20.png`, `ce-admin-icon-40.png` and the theme `screenshot.png`. The hero verse is `assets/images/al-rahman-transparent.webp`.
 
 Contributor rules:
 

@@ -258,6 +258,45 @@ function ce_media_import_pending( int $limit = 3 ): array {
 }
 
 /**
+ * Re-encode a downloaded raster image as AVIF or WebP.
+ *
+ * Photographs become AVIF where the server can encode it. Scans and
+ * `light` variants (line art, text) become WebP, which keeps edges clean.
+ * Formats that are already modern, vector images and animations are left
+ * alone, as is any image the server cannot encode: the original is kept.
+ *
+ * @param string $tmp Path of the downloaded file.
+ * @param string $ext Extension of the original file.
+ * @param array  $m   Registry entry.
+ * @return array{0:string,1:string} Path and extension to import.
+ */
+function ce_media_modernise( string $tmp, string $ext, array $m ): array {
+	if ( in_array( $ext, [ 'avif', 'webp', 'svg', 'gif' ], true ) ) {
+		return [ $tmp, $ext ];
+	}
+	$want = ( 'light' === ( $m['variant'] ?? '' ) ) ? [ 'webp' ] : [ 'avif', 'webp' ];
+	$want = (array) apply_filters( 'ce_media_formats', $want, $m );
+	foreach ( $want as $format ) {
+		$mime = 'image/' . $format;
+		if ( ! wp_image_editor_supports( [ 'mime_type' => $mime ] ) ) {
+			continue;
+		}
+		$editor = wp_get_image_editor( $tmp );
+		if ( is_wp_error( $editor ) ) {
+			break;
+		}
+		$out   = $tmp . '.' . $format;
+		$saved = $editor->save( $out, $mime );
+		if ( is_wp_error( $saved ) || ! is_file( $saved['path'] ) ) {
+			continue;
+		}
+		wp_delete_file( $tmp );
+		return [ $saved['path'], $format ];
+	}
+	return [ $tmp, $ext ];
+}
+
+/**
  * Download, optionally crop, and attach one registry image.
  *
  * @return int|WP_Error Attachment id.
@@ -283,7 +322,8 @@ function ce_media_import_one( string $id, array $m ) {
 		}
 	}
 
-	$ext  = strtolower( pathinfo( wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) ?: 'jpg';
+	$ext = strtolower( pathinfo( wp_parse_url( $url, PHP_URL_PATH ), PATHINFO_EXTENSION ) ) ?: 'jpg';
+	[ $tmp, $ext ] = ce_media_modernise( $tmp, $ext, $m );
 	$file = [
 		'name'     => 'ce-' . $id . '.' . $ext,
 		'tmp_name' => $tmp,

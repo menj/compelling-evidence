@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.19.1 |
+| Version | 2.20.0 |
 | Licence | GNU GPL v3 or later; the full text is in `LICENSE` |
 | Parent | Twenty Twenty-Five, tested with 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | Requires | WordPress 6.7 (tested to 7.1), PHP 8.4 |
@@ -37,7 +37,7 @@ php bin/build-error-pages.php                        # rebuild errors/*.html fro
 node bin/quiz-sim.js                                 # quiz scoring simulation
 python3 bin/build-murtadd-counterparts.py            # rebuild inc/data/murtadd-counterparts.json
 python3 bin/build-quiz-murtadd-links.py              # rebuild inc/data/quiz-murtadd-links.json
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.19.1.zip v2.19.1   # after the release is committed and tagged
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.20.0.zip v2.20.0   # after the release is committed and tagged
 ```
 
 The accessibility check is run apart from that block, because it needs a running copy of the site. Install `playwright` and `axe-core` with `npm i` in a scratch folder, then run it with `NODE_PATH` pointing at that folder's `node_modules`:
@@ -167,6 +167,7 @@ Filters the theme provides:
 | `ce_image_sitemap_enabled` | Whether `/image-sitemap.xml` is served (off while an SEO plugin is active) |
 | `ce_login_plugin_active` | Whether a login plugin owns the login screen |
 | `ce_murtadd_base_url` | The murtadd.org base address of the quiz's "You are not alone" links (`page-quiz.php`) |
+| `ce_media_formats` | The formats tried, in order, when a registry image is imported (default `avif`, `webp`; `webp` alone for the `light` variant) |
 | `ce_media_auto_banned_words`, `ce_media_auto_sensitive_words` | Words that keep an automatic image off an article |
 | `ce_rpb_applies` | Whether the reading progress bar shows on a view |
 | `ce_search_reserved_bases` | Words the search base may not take |
