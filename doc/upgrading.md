@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.20.1 from v2.20.0
+
+Replace the theme files. Nothing else to do. Purge any page cache so the old byline leaves cached pages.
+
+What changed for you: no author name shows under article titles, whatever the Author Name field holds. The structured data is unchanged.
+
 ## Upgrading to v2.20.0 from v2.19.1
 
 Replace the theme files. Nothing else to do.

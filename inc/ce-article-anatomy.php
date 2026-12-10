@@ -3,7 +3,7 @@
  * Compelling Evidence: article anatomy (2.18.10).
  *
  * The pieces a single article or post adds to what its template already
- * prints (the breadcrumbs, the byline when one is set, reading time, the
+ * prints (the breadcrumbs, reading time, the
  * sticky contents, the share row, the sidebar and the related cards):
  *
  *   ce_anatomy_dates()       Published and Updated in the meta row.

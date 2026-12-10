@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.20.1] - December 2026
+
+The author name no longer shows on pages. No option key renamed, no setting removed.
+
+### Changed
+- `single-ce_article.php` and `single.php` no longer print the "By <name> — <title>" line under the title, and its `.article-byline*` rules are gone from `assets/css/templates.css`. Before, the line appeared whenever the Author Name option held a value.
+- The Author Name and Author Profile URL help text says the fields are not shown on pages.
+- The Person and Organization structured data is unchanged: the author is still fixed in `inc/ce-seo.php`.
+
 ## [2.20.0] - December 2026
 
 Raster images move to AVIF and WebP. No option key renamed, no setting removed.

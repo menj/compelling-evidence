@@ -52,30 +52,6 @@ $reading_secs = $word_count * 0.3; // approx seconds for progress tracking
 
         <h1 class="article-title"><?php the_title(); ?></h1>
 
-        <?php
-        // Visible byline — only renders when an author has been configured in
-        // CE Theme Options → Author & Identity. The link target falls back to
-        // the WordPress author archive URL if no explicit profile URL is set,
-        // which gives Google an internal author-page to crawl.
-        $byline_name = trim( (string) get_option( 'ce_author_name', '' ) );
-        if ( '' !== $byline_name ) :
-            $byline_url = trim( (string) get_option( 'ce_author_url', '' ) );
-            if ( '' === $byline_url ) {
-                $byline_url = get_author_posts_url( get_the_author_meta( 'ID' ) );
-            }
-        ?>
-            <p class="article-byline">
-                <?php esc_html_e( 'By', 'compelling-evidence' ); ?>
-                <a class="article-byline-link" rel="author" href="<?php echo esc_url( $byline_url ); ?>"><?php echo esc_html( $byline_name ); ?></a>
-                <?php
-                $byline_title = trim( (string) get_option( 'ce_author_title', '' ) );
-                if ( '' !== $byline_title ) :
-                ?>
-                    <span class="article-byline-title">— <?php echo esc_html( $byline_title ); ?></span>
-                <?php endif; ?>
-            </p>
-        <?php endif; ?>
-
         <div class="article-meta">
           <span class="meta-reading-time">
             <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

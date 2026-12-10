@@ -45,32 +45,6 @@
   color: var(--white, #f2eeff);
 }
 
-/* Visible byline — sits between H1 and meta strip. Renders only when
-   an author has been configured in CE Theme Options → Author & Identity. */
-.article-byline {
-  font-size: 0.95rem;
-  color: rgba(242, 238, 255, 0.65);
-  margin: 0 0 0.85rem;
-  font-family: var(--font-reading);
-  letter-spacing: 0.01em;
-}
-.article-byline-link {
-  color: var(--accent, #e8455a);
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.15s ease;
-}
-.article-byline-link:hover,
-.article-byline-link:focus {
-  border-bottom-color: var(--accent, #e8455a);
-}
-.article-byline-title {
-  color: rgba(242, 238, 255, 0.45);
-  font-style: italic;
-  margin-left: 0.25rem;
-}
-
 .article-meta {
   display: flex;
   align-items: center;
