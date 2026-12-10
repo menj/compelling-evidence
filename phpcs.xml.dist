@@ -8,8 +8,8 @@
 	<exclude-pattern>vendor/*</exclude-pattern>
 	<arg name="extensions" value="php"/>
 
-	<!-- PHP 8.0 through 8.4 (production runs 8.4) and WordPress 6.7+. -->
-	<config name="testVersion" value="8.0-8.4"/>
+	<!-- PHP 8.4 and newer (the minimum is 8.4, and production runs it) and WordPress 6.7+. -->
+	<config name="testVersion" value="8.4-"/>
 	<config name="minimum_wp_version" value="6.7"/>
 	<rule ref="PHPCompatibilityWP"/>
 

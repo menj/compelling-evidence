@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.18.25  
+**Version:** 2.19.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -23,7 +23,7 @@ This document is authoritative. When any other file conflicts with a rule stated
 | Site URL | https://compelling-evidence.com |
 | WP minimum | 6.7 (Twenty Twenty-Five 1.5 requires it) |
 | Parent version tested | Twenty Twenty-Five 1.5 (`CE_PARENT_TESTED_VERSION`) |
-| PHP minimum | 8.0 |
+| PHP minimum | 8.4 |
 | Author for schema | Mohd Elfie Nieshaem Juferi, https://menj.bio, fixed in `inc/ce-seo.php` whatever the byline field holds |
 | Settings screen | Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), 12 tabs; one `ce_*` option per setting |
 | Content | 145 articles in 10 batches (`inc/articles/`, manifest 2.8.4), 11 topics, 14 journeys, 93 glossary terms |
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.18.25.zip v2.18.25   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.19.0.zip v2.19.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -576,7 +576,7 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 
 ## 24. Coding Standard (since 2.6.32)
 
-`phpcs.xml.dist` in the theme root defines the standard: PHPCompatibilityWP for PHP 8.0 to 8.4, plus the WordPress Security, PreparedSQL, PreparedSQLPlaceholders, DeprecatedFunctions, DeprecatedParameters, EnqueuedResources and StrictInArray sniffs. Run `phpcs` from the theme root before every release; the target is zero errors.
+`phpcs.xml.dist` in the theme root defines the standard: PHPCompatibilityWP for PHP 8.4 and newer, plus the WordPress Security, PreparedSQL, PreparedSQLPlaceholders, DeprecatedFunctions, DeprecatedParameters, EnqueuedResources and StrictInArray sniffs. Run `phpcs` from the theme root before every release; the target is zero errors.
 
 **Rules the codebase follows.**
 - Escape at the point of output (`esc_html`, `esc_attr`, `esc_url`, `esc_js`, `wp_kses_post`), never earlier into a variable that is echoed later.
