@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.19.1 from v2.19.0
+
+Replace the theme files, then load any admin page once. Nothing else to do.
+
+What changed for you: the Islamic dilemma article no longer ends with a box of six outside links. An article you edited by hand keeps its text; `inc/ce-sync-review.php` lists it under Tools with the difference.
+
 ## Upgrading to v2.19.0 from v2.18.25
 
 Switch the site to PHP 8.4 or newer at your host, then replace the theme files and load any admin page once. WordPress refuses to install or update the theme on an older version, so the update stops with a message if the switch is missed.
