@@ -15,6 +15,18 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.20.1 from v2.20.0
+
+Replace the theme files. Nothing else to do. Purge any page cache so the old byline leaves cached pages.
+
+What changed for you: no author name shows under article titles, whatever the Author Name field holds. The structured data is unchanged.
+
+## Upgrading to v2.20.0 from v2.19.1
+
+Replace the theme files. Nothing else to do.
+
+What changed for you: images imported from now on are stored as AVIF or WebP, and the hero verse is a smaller WebP file. Images already in the Media Library stay as they are. If your server cannot encode AVIF, new photographs fall back to WebP, and to the original format when WebP is also missing.
+
 ## Upgrading to v2.19.1 from v2.19.0
 
 Replace the theme files, then load any admin page once. Nothing else to do.
@@ -922,6 +934,7 @@ These are plans, not promises. Each item rests on something on record: the code,
 
 ### Ideas
 
+- Convert the JPEG attachments already in the Media Library to AVIF or WebP. The 2.20.0 conversion applies to new imports only; the 419 Pexels JPEG entries imported earlier keep their format until a bulk tool re-imports them.
 - Key points for the 145 seeded articles, carried in the JSON batches. The box is built, but the batches hold no key points yet, so "In short" shows the excerpt alone.
 - Ornate ayah brackets (U+FD3E, U+FD3F) in the Quran face. `doc/ssot.md`, section 14, records that KFGQPC lacks them and CE Hadith draws them.
 - Answer the sign-in probes earlier. The October 2026 SSL log shows 3,170 requests answering 401 on `/`, and 1,328, 1,142 and 384 on `/login`, `/signin` and `/signup`. They come from the host's layer, so the answer may sit outside the theme.

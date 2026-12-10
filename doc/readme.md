@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.19.1 |
+| Version | 2.20.1 |
 | Licence | GNU GPL v3 or later; the full text is in `LICENSE` |
 | Parent | Twenty Twenty-Five, tested with 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | Requires | WordPress 6.7 (tested to 7.1), PHP 8.4 |
@@ -37,7 +37,7 @@ php bin/build-error-pages.php                        # rebuild errors/*.html fro
 node bin/quiz-sim.js                                 # quiz scoring simulation
 python3 bin/build-murtadd-counterparts.py            # rebuild inc/data/murtadd-counterparts.json
 python3 bin/build-quiz-murtadd-links.py              # rebuild inc/data/quiz-murtadd-links.json
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.19.1.zip v2.19.1   # after the release is committed and tagged
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.20.1.zip v2.20.1   # after the release is committed and tagged
 ```
 
 The accessibility check is run apart from that block, because it needs a running copy of the site. Install `playwright` and `axe-core` with `npm i` in a scratch folder, then run it with `NODE_PATH` pointing at that folder's `node_modules`:
@@ -140,7 +140,7 @@ Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), built in `in
 | Tab | Holds | Code |
 |---|---|---|
 | General | Hero title and subtitle, the Arabic verse, its number, translation and reference, footer text | `inc/ce-theme-options.php` |
-| Author & Identity | Byline, Person and Organization schema, profiles, footer social icons | `inc/ce-seo.php`, `inc/ce-social-icons.php` |
+| Author & Identity | Person and Organization schema, profiles, footer social icons | `inc/ce-seo.php`, `inc/ce-social-icons.php` |
 | Colors | 7 brand colours as CSS custom properties | `inc/ce-theme-options.php` (front end), `inc/ce-login.php` (login screen) |
 | Typography | Heading, reading and label faces, size scale | `inc/ce-fonts.php` |
 | Links & Tooltips | Crosslinks, links to other sites, murtadd.org counterparts, glossary tooltips, search addresses | `inc/ce-crosslinks.php`, `inc/ce-contextual-links.php`, `inc/ce-murtadd-counterparts.php`, `inc/ce-search-permalinks.php` |
@@ -167,6 +167,7 @@ Filters the theme provides:
 | `ce_image_sitemap_enabled` | Whether `/image-sitemap.xml` is served (off while an SEO plugin is active) |
 | `ce_login_plugin_active` | Whether a login plugin owns the login screen |
 | `ce_murtadd_base_url` | The murtadd.org base address of the quiz's "You are not alone" links (`page-quiz.php`) |
+| `ce_media_formats` | The formats tried, in order, when a registry image is imported (default `avif`, `webp`; `webp` alone for the `light` variant) |
 | `ce_media_auto_banned_words`, `ce_media_auto_sensitive_words` | Words that keep an automatic image off an article |
 | `ce_rpb_applies` | Whether the reading progress bar shows on a view |
 | `ce_search_reserved_bases` | Words the search base may not take |
@@ -310,7 +311,7 @@ Settings, articles, analytics and the Security records are per site. On a networ
 - `inc/ce-seo.php` writes the meta description, canonical, Open Graph and Twitter tags and the title (`<page> | Compelling Evidence`, under 60 characters, checked by `tests/title-builder-test.php`). `inc/data/seo-titles.json` holds the short titles.
 - `inc/ce-schema.php` builds one JSON-LD graph per page: the page frame, Article, FAQPage (the site FAQ, each journey and the quiz, each with a visible FAQ from `inc/data/standalone-faq.json`), Quiz, LearningResource, QAPage, ItemList, ImageObject and Quotation nodes. `tests/schema-graph-test.php` checks 189 graphs. With Rank Math active the nodes join Rank Math's graph (`inc/ce-rankmath.php`).
 - An article's own FAQPage comes from its FAQ Items (`_ce_faq_items`) and is emitted only while `ce_anatomy_faq_shows()` says the FAQ shows on the page (`inc/ce-article-anatomy.php`). Its own Sources list joins the Article `citation`.
-- The author in the structured data is fixed in `inc/ce-seo.php`, whatever the byline field holds.
+- The author in the structured data is fixed in `inc/ce-seo.php`, whatever the Author Name field holds. No template prints a byline.
 - `class-ce-feed-redirector.php` removes feed links and sends feed addresses to the matching page. `/image-sitemap.xml` lists article images while no SEO plugin is active.
 
 ## Performance

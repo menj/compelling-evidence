@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.19.1
-Stable tag: 2.19.1
+Version: 2.20.1
+Stable tag: 2.20.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -46,7 +46,7 @@ All fonts are self-hosted. With default settings the theme makes no request to a
 Open Appearance > CE Theme Options. Each tab opens with a short note on what it controls and saves on its own. Use the arrow keys to move between tabs.
 
 * General: hero title, subtitle, the Arabic verse with its number, translation and reference, and the footer line.
-* Author & Identity: author name, bio, profiles and logo for the byline and the schema.
+* Author & Identity: author name, bio, profiles and logo for the schema. No author name shows on pages.
 * Colors: 7 brand colours in a picker grid. A colour left at its default prints nothing.
 * Typography: click a card to pick the heading, reading and label faces; pick a size scale.
 * Links & Tooltips: crosslinks, links to other sites, murtadd.org counterparts and glossary tooltips. Sliders show the value they will save.
@@ -159,6 +159,12 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.20.1 - December 2026 =
+* Articles and posts no longer show an author name under the title. The hidden structured data for search engines is unchanged.
+
+= 2.20.0 - December 2026 =
+* Images are now AVIF or WebP. New photographs are converted to AVIF when your server can make it, and to WebP otherwise. The hero calligraphy is a smaller WebP file. Icons that browsers and phones demand in PNG or ICO stay as they are.
 
 = 2.19.1 - December 2026 =
 * The article on the Islamic dilemma, the Qur'an and the Bible no longer ends with a box of six outside links. The article text is unchanged.
@@ -659,6 +665,12 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.20.1 =
+Replace the theme files. The author name no longer shows under article titles, whatever the Author Name field holds.
+
+= 2.20.0 =
+Replace the theme files, then load any admin page once. New images are stored as AVIF or WebP. Images already in your Media Library are unchanged.
 
 = 2.19.1 =
 Replace the theme files, then load any admin page once. The Islamic dilemma article loses its box of outside links, unless you edited that article.

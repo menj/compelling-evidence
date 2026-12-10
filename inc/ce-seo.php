@@ -26,8 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  *
  * The owner ruled on 4 November 2026 that the structured data names him,
  * Mohd Elfie Nieshaem Juferi, at https://menj.bio, as the author of every
- * article, whatever the Author & Identity tab holds; the visible byline
- * still reads from that tab. Job title, bio and profile URLs come from the
+ * article, whatever the Author & Identity tab holds; no visible byline is
+ * printed. Job title, bio and profile URLs come from the
  * tab as before. The Author URL from the tab stays in sameAs, and
  * https://menj.bio ends the list.
  *

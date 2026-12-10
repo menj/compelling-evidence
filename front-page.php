@@ -13,7 +13,7 @@
       <span class="hero-verse-end" aria-hidden="true"><?php echo esc_html( ce_hero_verse_number() ); ?></span>
     </div>
     <img
-      src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/al-rahman-transparent.png' ); ?>"
+      src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/al-rahman-transparent.webp' ); ?>"
       alt=""
       class="hero-verse-img hero-verse-img--fallback"
       width="894"
