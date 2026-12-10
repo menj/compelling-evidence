@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.19.0
-Stable tag: 2.19.0
+Version: 2.19.1
+Stable tag: 2.19.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -159,6 +159,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.19.1 - December 2026 =
+* The article on the Islamic dilemma, the Qur'an and the Bible no longer ends with a box of six outside links. The article text is unchanged.
 
 = 2.19.0 - December 2026 =
 * The theme now needs PHP 8.4 or newer. WordPress refuses to install or update it on an older version, so ask your host to switch the site to PHP 8.4 first.
@@ -656,6 +659,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.19.1 =
+Replace the theme files, then load any admin page once. The Islamic dilemma article loses its box of outside links, unless you edited that article.
 
 = 2.19.0 =
 The theme needs PHP 8.4 or newer. Check Tools, Site Health, Info, Server for your PHP version, and ask your host to switch to 8.4 before you update. Then replace the theme files and load any admin page once.

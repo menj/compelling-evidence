@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.19.1] - December 2026
+
+One article loses its box of outside links. No feature removed, no option key renamed.
+
+### Changed
+- `islamic-dilemma-quran-and-bible` (`inc/articles/batch-007.json`): the box at the end, headed "Further reading on the Islamic dilemma" with the line "Six angles, one question" above it, is removed. It listed six outside sites, which presented them as one set. The article text and its sources are unchanged. The batch checksum in `inc/articles/manifest.json` is updated; the version bump runs the article sync on the next admin page load.
+- The per-article murtadd card (`inc/ce-murtadd-counterparts.php`) and the "If the question is personal" boxes are unchanged.
+
 ## [2.19.0] - December 2026
 
 The minimum PHP version is now 8.4. No feature removed, no option key renamed, no article or setting changed.
