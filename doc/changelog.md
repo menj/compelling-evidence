@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.21.0] - December 2026
+
+Bible references link to The Bible Exposed. No option key renamed, no setting removed, no stored article text changed.
+
+### Added
+- `inc/ce-scripture-links.php`: `ce_link_bible_references()` on `the_content` at priority 19 turns each Bible reference into a link to the verse on https://thebible.exposed, in the form `/bible/<book>/<chapter>/#v<verse>` (for example John 14:16 goes to `/bible/john/14/#v16`). A range ("1 John 5:7-8", "Matthew 25:31 to 46") links to its first verse, and a later "; 12:32" in the same book links to its own verse. It matches the sixty-six books and their usual abbreviations, and only when a chapter:verse follows, so the Qur'an, plain names and times are untouched. Text inside links, code, pre, script, style and textarea is skipped. The links open in a new tab (`target="_blank" rel="noopener"`) and carry `class="ce-scripture-ref"`.
+- The book slugs are the ones the site's own data uses (the 66 folders under the TBE theme's `data/esv`), checked against that list.
+- `CE_BIBLE_BASE_URL` (default `https://thebible.exposed/bible/`) and the `ce_scripture_links_enabled` filter.
+- `tests/scripture-links-test.php` (19 checks): the address of a verse, a range, a continuation, entities and abbreviations, the cite line, headings and table cells, links and code left alone, the Qur'an left alone, the off switch, and a scan of all 29 references in the article data (every one links and no text changes).
+
+### Changed
+- Verse references now link before the cross-site phrase links run (priority 21), so a reference such as "John 3:16" always goes to the verse.
+- Owner request of 2026-12-17 recorded in `doc/ssot.md`, section 31.
+
+---
+
 ## [2.20.1] - December 2026
 
 The author name no longer shows on pages. No option key renamed, no setting removed.

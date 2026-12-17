@@ -123,6 +123,9 @@ require_once get_stylesheet_directory() . '/inc/ce-content-sync.php';
 // ── QURANIC VERSE TEXT (fitted to the KFGQPC face) ───────────────────────────
 require_once get_stylesheet_directory() . '/inc/ce-quran-text.php';
 
+// ── BIBLE REFERENCES (link to The Bible Exposed) ─────────────────────────────
+require_once get_stylesheet_directory() . '/inc/ce-scripture-links.php';
+
 // ── AUTO CROSS-LINKING (inline article-to-article links) ─────────────────────
 require_once get_stylesheet_directory() . '/inc/ce-contextual-links.php';
 require_once get_stylesheet_directory() . '/inc/ce-crosslinks.php';

@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.20.1  
+**Version:** 2.21.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.20.1.zip v2.20.1   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.21.0.zip v2.21.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -720,6 +720,8 @@ Article anatomy (since 2.18.10): a next step on these pages is only ever keep re
 Browser icons (since 2.18.13, at the owner's request of 2026-11-05: "make sure you have favicon too"): every icon is rendered from `assets/images/ce-icon.svg`. Until the owner sets a Site Icon, the theme serves its own set and answers `/favicon.ico`; a Site Icon set by the owner always wins (`ce_owner_site_icon()`).
 
 Image formats (since 2.20.0, owner request of 2026-12-10: "images should be in either AVIF or WEBP format, depending on type and suitability" and "remove the old images which are neither of these formats"): raster images are AVIF for photographs and WebP for line art, scans and graphics with transparency. SVG stays, because it is vector. These files stay PNG or ICO because browsers, phones and WordPress require those formats: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `ce-admin-icon-20.png`, `ce-admin-icon-40.png` and the theme `screenshot.png`. The hero verse is `assets/images/al-rahman-transparent.webp`.
+
+Bible references (since 2.21.0, owner request of 2026-12-17: "if there are Bible verses cited, the verse reference should be linked to https://thebible.exposed site, the source code is the TBE Github"): every Bible reference in article text links to the verse on The Bible Exposed, in the form `https://thebible.exposed/bible/<book>/<chapter>/#v<verse>`, whose book slugs come from the TBE theme's `data/esv` folders. A range links to its first verse. `inc/ce-scripture-links.php` adds the links as the content renders (`the_content`, priority 19, before the cross-site links) and never changes the stored text; `tests/scripture-links-test.php` covers it. Qur'an references are never linked this way.
 
 Contributor rules:
 

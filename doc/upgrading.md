@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.21.0 from v2.20.1
+
+Replace the theme files. Nothing else to do. Purge any page cache so cached articles show the new links.
+
+What changed for you: every Bible reference in an article links to the verse on thebible.exposed, and opens in a new tab. The article text is unchanged. To switch the links off, return `false` from the `ce_scripture_links_enabled` filter.
+
 ## Upgrading to v2.20.1 from v2.20.0
 
 Replace the theme files. Nothing else to do. Purge any page cache so the old byline leaves cached pages.
