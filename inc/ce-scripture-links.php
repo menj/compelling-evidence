@@ -9,8 +9,10 @@
  * links are added as the content renders, so every article, old or new, gets
  * them without a re-import.
  *
- * Text inside links, code, pre, script, style and textarea is left alone, so a
- * reference already linked stays as the author linked it. Qur'an references
+ * Text inside links, headings, code, pre, script, style and textarea is left
+ * alone, so a reference already linked stays as the author linked it and a
+ * heading's text and anchor never change (the rule every auto-linker here
+ * follows). Quotation cites and table cells are linked. Qur'an references
  * are never matched: only the sixty-six books of the Bible and their usual
  * abbreviations, and only when a chapter:verse follows the name.
  *
@@ -264,7 +266,7 @@ function ce_link_bible_references( $html ) {
             continue;
         }
         if ( '<' === $part[0] ) {
-            if ( preg_match( '#^<(/?)(a|script|style|code|pre|textarea)\b#i', $part, $t ) ) {
+            if ( preg_match( '#^<(/?)(a|h[1-6]|script|style|code|pre|textarea)\b#i', $part, $t ) ) {
                 $skip += '/' === $t[1] ? -1 : 1;
                 $skip  = max( 0, $skip );
             }

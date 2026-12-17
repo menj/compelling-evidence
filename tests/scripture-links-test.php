@@ -53,7 +53,7 @@ $out = ce_link_bible_references( '<blockquote><p>"x"</p><cite>Deuteronomy 18:18 
 check( 'a cite line', false !== strpos( $out, '<cite>' . link_for( 'Deuteronomy 18:18', $base . 'deuteronomy/18/#v18' ) . ' (King James Version)</cite>' ) );
 
 $out = ce_link_bible_references( '<h2>Revelation 22:18 and the closed canon</h2><table><tr><th>Matthew 7:21</th></tr></table>' );
-check( 'headings and table cells', 2 === substr_count( $out, 'class="ce-scripture-ref"' ) );
+check( 'a heading is left alone and a table cell links', 1 === substr_count( $out, 'class="ce-scripture-ref"' ) && false !== strpos( $out, '<h2>Revelation 22:18 and the closed canon</h2>' ) );
 
 $already = '<p><a href="/x">John 3:16</a> <code>John 3:16</code> <pre>John 3:16</pre></p>';
 check( 'text inside links, code and pre is left alone', ce_link_bible_references( $already ) === $already );
@@ -82,7 +82,7 @@ $GLOBALS['off'] = true;
 check( 'the switch turns it off', '<p>John 3:16</p>' === ce_link_bible_references( '<p>John 3:16</p>' ) );
 unset( $GLOBALS['off'] );
 
-// Every reference in the article data links, and each link keeps the text it replaced.
+// Every reference in the article data outside a heading links, and each link keeps the text it replaced.
 $sp    = '(?:[\s\x{00A0}]|&nbsp;|&#160;)+';
 $pat   = '/(?<![\p{L}\p{N}])(?:' . implode( '|', array_map( static function ( $n ) use ( $sp ) { return str_replace( ' ', $sp, preg_quote( $n, '/' ) ); }, array_merge( ...array_values( ce_bible_books() ) ) ) ) . ')\.?' . $sp . '\d{1,3}:\d{1,3}/u';
 $found = 0;
@@ -92,7 +92,7 @@ foreach ( glob( dirname( __DIR__ ) . '/inc/articles/batch-*.json' ) as $file ) {
 		if ( is_array( $o ) ) {
 			foreach ( $o as $k => $v ) {
 				if ( 'content' === $k && is_string( $v ) ) {
-					$n = preg_match_all( $pat, strip_tags( $v ) );
+					$n = preg_match_all( $pat, strip_tags( preg_replace( '#<h[1-6]\b.*?</h[1-6]>#is', '', $v ) ) ); // Headings are never linked.
 					$l = ce_link_bible_references( $v );
 					// Count only the links whose own text is a book-led reference, so a
 					// continuation link ("; 12:32") cannot stand in for a missed one.
@@ -112,8 +112,8 @@ foreach ( glob( dirname( __DIR__ ) . '/inc/articles/batch-*.json' ) as $file ) {
 	};
 	$walk( json_decode( (string) file_get_contents( $file ), true ) );
 }
-check( 'the article data holds references (' . $found . ')', $found >= 20 );
-check( 'every reference in the article data links and no text changes' . ( $bad ? ' [' . implode( ', ', array_unique( $bad ) ) . ']' : '' ), ! $bad );
+check( 'the article data holds references outside headings (' . $found . ')', $found >= 20 );
+check( 'every reference outside a heading in the article data links and no text changes' . ( $bad ? ' [' . implode( ', ', array_unique( $bad ) ) . ']' : '' ), ! $bad );
 
 echo $fail ? "\n$fail failed\n" : "\nAll passed\n";
 exit( $fail ? 1 : 0 );
