@@ -60,7 +60,7 @@ A release bumps `Version` in `style.css` (the only version source; PHP reads it 
 
 1. `functions.php` reads its own `require_once` list and checks that every `inc/` file is readable before it loads any (`ce_incomplete_theme()`). A missing file stops the load.
 2. The files load inside `try`, so a half-written file (a `ParseError`) stops it too. Either way visitors get a 503 "Back shortly" page with `Retry-After: 300`, `no-store` and noindex; the log gets one line per problem every ten minutes. The login screen, AJAX, cron and the command line go on without it. `functions.php` cannot guard its own parse.
-3. The modules load in this order: ce-db, ce-gone, ce-security-detector, ce-lock, ce-security, ce-housekeeping, ce-engagement, ce-seo, ce-schema, ce-journey-assets, ce-journey-template, ce-standalone-faq, ce-aeo, ce-article-anatomy, ce-secondary-pages, ce-migration-2-2-0, ce-migration-2-2-74, ce-analytics, ce-parent-compat, ce-fonts, ce-icons, ce-404, ce-media, ce-image-sitemap, ce-media-auto, ce-search-permalinks, ce-social-icons, ce-reading-progress, ce-unlist, ce-plugin-compat, ce-login, ce-rankmath, ce-theme-options, ce-error-pages, class-ce-article-loader, class-ce-feed-redirector, ce-content-sync, ce-quran-text, ce-scripture-links, ce-contextual-links, ce-crosslinks, ce-murtadd-counterparts, ce-glossary, ce-question-cpt.
+3. The modules load in this order: ce-db, ce-gone, ce-security-detector, ce-lock, ce-security, ce-housekeeping, ce-engagement, ce-seo, ce-schema, ce-journey-assets, ce-journey-template, ce-standalone-faq, ce-aeo, ce-article-anatomy, ce-secondary-pages, ce-migration-2-2-0, ce-migration-2-2-74, ce-analytics, ce-parent-compat, ce-fonts, ce-icons, ce-404, ce-media, ce-image-sitemap, ce-media-auto, ce-search-permalinks, ce-social-icons, ce-reading-progress, ce-unlist, ce-plugin-compat, ce-login, ce-rankmath, ce-theme-options, ce-error-pages, class-ce-article-loader, class-ce-feed-redirector, ce-sync-review, ce-content-sync, ce-quran-text, ce-scripture-links, ce-contextual-links, ce-crosslinks, ce-murtadd-counterparts, ce-glossary, ce-question-cpt.
 4. On `init` (priority 99) the first request of a new version runs the dev-file clean-up and the `.htaccess` sync, each under the lock in `inc/ce-lock.php`. On `admin_init` the content sync and the one-time page and migration modules run.
 
 ### File map
@@ -76,7 +76,7 @@ compelling-evidence/
 ├── page-quiz.php, page-journey.php, page-journeys.php, page-progress.php
 ├── page-faq.php, page-glossary.php, page-ask-a-question.php
 ├── sitemap.xml                Pointer to /wp-sitemap.xml
-├── inc/                       44 modules (load order above)
+├── inc/                       45 modules (load order above)
 ├── inc/articles/              batch-001.json to batch-010.json (145 articles), manifest.json
 │                              (SHA-256 per batch), media.json (figure credits), seo.json
 ├── inc/data/                  seed-pages.json, network-links.json, murtadd-counterparts.json,

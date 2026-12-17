@@ -157,7 +157,7 @@ function ce_bible_reference_pattern() {
             return strlen( $b ) - strlen( $a );
         }
     );
-    $space = '(?:[ \x{00A0}]|&nbsp;|&#160;)';
+    $space = '(?:[\s\x{00A0}]|&nbsp;|&#160;)+';
     $book  = implode(
         '|',
         array_map(
@@ -177,17 +177,31 @@ function ce_bible_reference_pattern() {
 }
 
 /**
- * One link, opening The Bible Exposed.
+ * One link, opening The Bible Exposed. Its accessible name is the full
+ * reference (with the book, even where the shown text is a bare 12:32) and
+ * says that the link opens in a new tab.
  *
  * @param string $text    Text shown (already HTML).
  * @param string $slug    Book slug.
  * @param int    $chapter Chapter.
  * @param int    $verse   First verse.
+ * @param string $label   Reference for the accessible name; the shown text when empty.
  * @return string
  */
-function ce_bible_link( $text, $slug, $chapter, $verse ) {
+function ce_bible_link( $text, $slug, $chapter, $verse, $label = '' ) {
+    $label = html_entity_decode( '' === $label ? $text : $label, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+    $label = trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', $label ) ) . ' ' . ce_bible_new_tab_note();
     return '<a class="ce-scripture-ref" href="' . esc_url( ce_bible_verse_url( $slug, $chapter, $verse ) )
-        . '" target="_blank" rel="noopener">' . $text . '</a>';
+        . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $label ) . '">' . $text . '</a>';
+}
+
+/**
+ * The note that completes a link's accessible name.
+ *
+ * @return string
+ */
+function ce_bible_new_tab_note() {
+    return '(opens in a new tab)';
 }
 
 /**
@@ -209,11 +223,13 @@ function ce_bible_link_text( $text ) {
                 return $m[0];
             }
             $html = ce_bible_link( $m['main'], $slug, (int) $m['ch'], (int) $m['v'] );
+            $book = trim( $name, " \t\n\r\0\x0B." );
             if ( '' !== $m['more'] ) {
                 $html .= preg_replace_callback(
                     '/;(\s?)(\d{1,3}):(\d{1,3})([^;]*)/u',
-                    static function ( $c ) use ( $slug ) {
-                        return ';' . $c[1] . ce_bible_link( $c[2] . ':' . $c[3] . $c[4], $slug, (int) $c[2], (int) $c[3] );
+                    static function ( $c ) use ( $slug, $book ) {
+                        $shown = $c[2] . ':' . $c[3] . $c[4];
+                        return ';' . $c[1] . ce_bible_link( $shown, $slug, (int) $c[2], (int) $c[3], $book . ' ' . $shown );
                     },
                     $m['more']
                 );
@@ -238,7 +254,7 @@ function ce_link_bible_references( $html ) {
     if ( ! apply_filters( 'ce_scripture_links_enabled', true ) ) {
         return $html;
     }
-    $parts = preg_split( '/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+    $parts = preg_split( '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
     if ( false === $parts ) {
         return $html;
     }
