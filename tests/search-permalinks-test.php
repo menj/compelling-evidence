@@ -1,8 +1,8 @@
 <?php
 /**
- * Stub test of pretty search URLs (inc/ce-search-permalinks.php): the 301
- * from ?s=, empty searches, pagination, the plugin fallback base and the
- * flush on a theme version change only.
+ * Stub test of pretty search URLs (inc/ce-search-permalinks.php): no redirect
+ * is sent, the base, the plugin fallback base and the flush on a theme
+ * version change only.
  *
  * Run: php tests/search-permalinks-test.php
  */
@@ -41,22 +41,8 @@ require dirname( __DIR__ ) . '/inc/ce-search-permalinks.php';
 
 $fail = 0;
 function check( $label, $ok ) { global $fail; echo ( $ok ? 'ok   ' : 'FAIL ' ) . $label . "\n"; if ( ! $ok ) $fail++; }
-function run( $uri, $qv, $get = null ) {
-	$_SERVER['REQUEST_URI'] = $uri; $GLOBALS['qv'] = $qv; $GLOBALS['redirect'] = null;
-	if ( null === $get ) { parse_str( (string) parse_url( $uri, PHP_URL_QUERY ), $get ); }
-	$_GET = $get;
-	try { ce_pretty_search_redirect(); } catch ( Redirected $e ) {}
-	return $GLOBALS['redirect'];
-}
+check( 'the search sends no 301 of its own', ! function_exists( 'ce_pretty_search_redirect' ) );
 
-check( 'query-string search gets a 301', [ 'https://ce.test/search/free%20will/', 301 ] === run( '/?s=free+will', [ 's' => 'free will' ] ) );
-check( 'empty search is left alone', null === run( '/?s=', [ 's' => '' ] ) );
-check( 'blank search is left alone', null === run( '/?s=+', [ 's' => ' ' ] ) );
-check( 'pretty URL is not redirected', null === run( '/search/evil/', [ 's' => 'evil' ] ) );
-check( 'paged search keeps its page', [ 'https://ce.test/search/evil/page/2/', 301 ] === run( '/?s=evil&paged=2', [ 's' => 'evil', 'paged' => 2 ] ) );
-check( 'pretty paged URL is not redirected', null === run( '/search/evil/page/2/', [ 's' => 'evil', 'paged' => 2 ] ) );
-
-check( 'array args such as post_type[] are kept', [ 'https://ce.test/search/evil/?post_type%5B0%5D=ce_article&post_type%5B1%5D=page', 301 ] === run( '/?s=evil&post_type[]=ce_article&post_type[]=page', [ 's' => 'evil' ] ) );
 $GLOBALS['opt']['ce_search_base'] = 'articles';
 check( 'a base that collides with a theme slug falls back', 'search' === ce_search_base() );
 $GLOBALS['opt']['ce_search_base'] = 'find_it';

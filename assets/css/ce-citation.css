@@ -1,0 +1,86 @@
+/* The citation box. Colours come from the theme tokens, so CE Theme Options, Colors sets them. */
+.ce-citation {
+	margin: 2rem 0 1rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid rgba(107,47,160,0.45);
+	border-inline-start: 3px solid var(--accent, #e8455a);
+	border-radius: 6px;
+	background: var(--deep, #1a0a2e);
+	font-family: var(--font-ui, system-ui, sans-serif);
+	font-size: 0.9375rem;
+	color: var(--white, #f5f0ff);
+}
+
+.ce-citation__title {
+	margin: 0 0 0.5rem;
+	font-family: var(--font-accent, var(--font-ui, system-ui, sans-serif));
+	font-size: 1rem;
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--accent, #e8455a);
+}
+
+.ce-citation__pick {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	color: var(--muted, rgba(245,240,255,0.68));
+}
+
+.ce-citation__pick select {
+	margin-inline-start: 0.35rem;
+	padding: 0.15rem 0.4rem;
+	border: 1px solid rgba(107,47,160,0.45);
+	border-radius: 4px;
+	background: var(--deep, #1a0a2e);
+	color: inherit;
+	font: inherit;
+}
+
+.ce-citation__text {
+	margin: 0 0 0.75rem;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+.ce-citation__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.ce-citation__button {
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--accent, #e8455a);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--accent, #e8455a);
+	font: inherit;
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+.ce-citation__button:hover,
+.ce-citation__button:focus-visible {
+	background: var(--accent, #e8455a);
+	color: var(--deep, #1a0a2e);
+}
+
+.ce-citation__button[hidden],
+.ce-citation__pick select[hidden] {
+	display: none;
+}
+
+.ce-citation__status {
+	font-size: 0.8125rem;
+	color: var(--muted, rgba(245,240,255,0.68));
+}
+
+@media print {
+	.ce-citation__actions,
+	.ce-citation__pick {
+		display: none;
+	}
+}

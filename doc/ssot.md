@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.20.1  
+**Version:** 2.23.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -25,7 +25,7 @@ This document is authoritative. When any other file conflicts with a rule stated
 | Parent version tested | Twenty Twenty-Five 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | PHP minimum | 8.4 |
 | Author for schema | Mohd Elfie Nieshaem Juferi, https://menj.bio, fixed in `inc/ce-seo.php` whatever the Author Name field holds |
-| Settings screen | Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), 12 tabs; one `ce_*` option per setting |
+| Settings screen | Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), 13 tabs; one `ce_*` option per setting |
 | Content | 145 articles in 10 batches (`inc/articles/`, manifest 2.8.4), 11 topics, 14 journeys, 93 glossary terms |
 | `.htaccess` markers | `Block xmlrpc.php` (shared) and `Compelling Evidence: block direct file access` (`CE_SEC_FILES_MARKER`) |
 | Drop-in marker | `Compelling Evidence error page drop-in` (`CE_ERR_MARKER`); static copies in `wp-content/compelling-evidence-errors/` |
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.20.1.zip v2.20.1   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.23.0.zip v2.23.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -568,6 +568,10 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 
 **Rank Math.** When Rank Math is active it owns titles, meta descriptions, canonical tags, Open Graph, robots.txt and Article schema; the theme prints none of these, so no page carries two of them.
 
+**Owner decision, 2026-12-17** ("every 301 goes through Rank Math, if RM is off then 301 just doesnot exist with the exception of Wordpress core's own canonical redirects"): the theme sends no 301 of its own. `ce_permanent_redirect()` in `inc/ce-redirects.php` is the only sender and stands down unless Rank Math's Redirections module is on. A new redirect uses it. Admin screens' own redirects are not permanent redirects.
+
+**Owner decision, 2026-12-17** ("build it in, should be enabled by default", about the Abstract Box, CitePress and Endmark plugins, which the owner wrote): the three are built into the theme as the Reading features and are on by default. The citation author is the site name, never a personal name (the owner's rule on names in HTML). The structured data author stays fixed in `inc/ce-seo.php`. CitePress analytics and consent are not carried over.
+
 **URLs and crawling.** One URL per piece of content: placeholder pages that duplicate a topic 301 to it. Canonicals must point at the URL actually served, never at a redirect. robots.txt allows /wp-includes/ (CSS and JS Google needs to render) and disallows internal search results. The core XML sitemap excludes redirecting and noindexed pages. My Progress is noindexed.
 
 **On the page.** One h1 per page; topic pages use the topic name. Card links read "Read more" visually but carry the article title as screen-reader text; icon-only card placeholders are not links. Every theme image has alt text.
@@ -662,7 +666,7 @@ Since 2.18.19 the pass also trashes only posts the sync wrote: each article the 
 |---|---|---|
 | The bundle text changes | Takes the new text, logged | Stays. Listed under Tools with a diff: Take the bundled text, or Keep mine |
 | The bundle drops it | Moved to the Trash | Stays, listed |
-| A `supersedes` pair names it as old, and the new one is published | 301 to the new article at any address, hidden from lists, search, feeds and sitemaps, noindex, then moved to the Trash | Stays, listed |
+| A `supersedes` pair names it as old, and the new one is published | redirect (through Rank Math) to the new article at any address, hidden from lists, search, feeds and sitemaps, noindex, then moved to the Trash | Stays, listed |
 
 Only posts that carry `_ce_seed_key` are ever trashed, and nothing is deleted. A bundled article in the Trash is not created again. `inc/data/supersedes.json` is `{ "ce_article": { "old-slug": "new-slug" } }` and ships empty; the `ce_supersedes` filter can add pairs. The Tools tab has a dry-run card, a log of the last 100 changes and a "Run the review sync now" button. `CE_DISABLE_CONTENT_SYNC` in `wp-config.php` switches off updates, removals, the redirect and the hiding; the button handlers check it straight after the nonce. Removals also stop when a batch fails its checksum or the bundle lists more than 10 percent fewer articles than at the last good sync.
 
@@ -720,6 +724,8 @@ Article anatomy (since 2.18.10): a next step on these pages is only ever keep re
 Browser icons (since 2.18.13, at the owner's request of 2026-11-05: "make sure you have favicon too"): every icon is rendered from `assets/images/ce-icon.svg`. Until the owner sets a Site Icon, the theme serves its own set and answers `/favicon.ico`; a Site Icon set by the owner always wins (`ce_owner_site_icon()`).
 
 Image formats (since 2.20.0, owner request of 2026-12-10: "images should be in either AVIF or WEBP format, depending on type and suitability" and "remove the old images which are neither of these formats"): raster images are AVIF for photographs and WebP for line art, scans and graphics with transparency. SVG stays, because it is vector. These files stay PNG or ICO because browsers, phones and WordPress require those formats: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `ce-admin-icon-20.png`, `ce-admin-icon-40.png` and the theme `screenshot.png`. The hero verse is `assets/images/al-rahman-transparent.webp`.
+
+Bible references (since 2.21.0, owner request of 2026-12-17: "if there are Bible verses cited, the verse reference should be linked to https://thebible.exposed site, the source code is the TBE Github"): every Bible reference in article text links to the verse on The Bible Exposed, in the form `https://thebible.exposed/bible/<book>/<chapter>/#v<verse>`, whose book slugs come from the TBE theme's `data/esv` folders. A range links to its first verse. `inc/ce-scripture-links.php` adds the links as the content renders (`the_content`, priority 19, before the cross-site links) never links inside a heading, and never changes the stored text; `tests/scripture-links-test.php` covers it. Qur'an references are never linked this way.
 
 Contributor rules:
 

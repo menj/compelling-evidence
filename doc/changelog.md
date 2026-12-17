@@ -6,6 +6,57 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.23.0] - December 2026
+
+Three reading features join the theme, on by default. No option key renamed, no stored article text changed.
+
+### Added
+- `inc/ce-reading.php`, `inc/ce-abstract-box.php`, `inc/ce-citation.php`, `inc/ce-endmark.php`: the abstract box (`[abstract]`, eight styles, structured data), the citation box (`[cite]`, 20 styles from `inc/data/ce-citation-formats.json`, a copy button and six exports) and the end mark. Each began as a plugin of the owner's (Abstract Box 2.2.9, CitePress 3.0.1, Endmark 4.4.0) and steps aside while that plugin is active. The owner asked for them built in and on by default on 2026-12-17.
+- A Reading tab in CE Theme Options, the thirteenth. Options: `ce_abstract_*`, `ce_cite_*` (one checkbox per style and per export) and `ce_endmark_*`. Colours start at the theme palette.
+- `assets/css/ce-abstract-box.css`, `ce-citation.css`, `ce-endmark.css` and `assets/js/ce-citation.js`, loaded only on a page that uses them.
+- `tests/reading-test.php`.
+
+### Changed
+- `single-ce_article.php`, `single.php` and `single-ce_question.php` print the citation box. The author is the site name; no personal name appears.
+- The Abstract Box plugin's schema filters in `inc/ce-seo.php` stay for a site that still runs the plugin.
+
+### Not carried over
+- CitePress's analytics and consent table, its inline and bibliography shortcodes and its extra meta tags; Abstract Box's block-editor block.
+
+## [2.22.0] - December 2026
+
+Every 301 goes through Rank Math. No option key renamed, no setting removed, no stored article text changed.
+
+### Changed
+- `inc/ce-redirects.php` (new) holds the one place a permanent redirect is sent, `ce_permanent_redirect( $url, $from )`. It sends the 301 only while Rank Math is active with its Redirections module on, and first adds the pair to Rank Math's own list so Rank Math serves it from then on. With Rank Math off it returns false and the request carries on. Owner's rule of 2026-12-17.
+- These now use it: the legacy purpose-of-life and does-god-exist map and the `/sitemap.xml` and `/sitemaps.xml` aliases (`functions.php`), the `rights-freedom` placeholders (`functions.php`), a bare `/journey/` (`page-journey.php`), renamed article slugs (`inc/ce-content-sync.php`), replaced articles, trashed or not (`inc/ce-sync-review.php`) and feed addresses (`CE_Feed_Redirector`).
+- `/?s=term` is no longer redirected to `/search/term/`. One redirect per search term does not belong in Rank Math's list; the search form and the theme's links use the readable address.
+
+### Added
+- `tests/redirects-test.php`: nothing is sent without Rank Math, no file outside `inc/ce-redirects.php` sends a 301, and the gate holds the only 301.
+
+### Removed
+- `ce_pretty_search_redirect()` and its cases in `tests/search-permalinks-test.php`.
+
+## [2.21.0] - December 2026
+
+Bible references link to The Bible Exposed. No option key renamed, no setting removed, no stored article text changed.
+
+### Added
+- `inc/ce-scripture-links.php`: `ce_link_bible_references()` on `the_content` at priority 19 turns each Bible reference into a link to the verse on https://thebible.exposed, in the form `/bible/<book>/<chapter>/#v<verse>` (for example John 14:16 goes to `/bible/john/14/#v16`). A range ("1 John 5:7-8", "Matthew 25:31 to 46") links to its first verse, and a later "; 12:32" in the same book links to its own verse. It matches the sixty-six books and their usual abbreviations, and only when a chapter:verse follows, so the Qur'an, plain names and times are untouched. Text inside links, headings, code, pre, script, style and textarea is skipped, so a heading's text and anchor never change; cite lines and table cells are linked. The links open in a new tab (`target="_blank" rel="noopener"`), carry `class="ce-scripture-ref"` and an `aria-label` holding the full reference and "(opens in a new tab)", so a bare "12:32" is announced with its book. Whitespace, `&nbsp;` and a newline are all accepted between the book and the chapter, and a ">" inside a quoted attribute no longer breaks the tag split.
+- The book slugs are the ones the site's own data uses (the 66 folders under the TBE theme's `data/esv`), checked against that list.
+- `CE_BIBLE_BASE_URL` (default `https://thebible.exposed/bible/`) and the `ce_scripture_links_enabled` filter.
+- `tests/scripture-links-test.php` (21 checks): the address of a verse, a range, a continuation, entities and abbreviations, the cite line, headings and table cells, links and code left alone, the Qur'an left alone, the off switch, and a scan of the 28 references in the article data outside headings (every one links and no text changes).
+
+### Fixed
+- `doc/readme.md` listed 43 modules and left out `ce-sync-review`; it now lists all 45.
+
+### Changed
+- Verse references now link before the cross-site phrase links run (priority 21), so a reference such as "John 3:16" always goes to the verse.
+- Owner request of 2026-12-17 recorded in `doc/ssot.md`, section 31.
+
+---
+
 ## [2.20.1] - December 2026
 
 The author name no longer shows on pages. No option key renamed, no setting removed.

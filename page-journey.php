@@ -28,8 +28,7 @@ if ( $journey_src ) {
 if ( '' === $html ) {
     // If no valid slug at all (bare /journey/ URL), redirect to journeys overview
     if ( empty($journey_key) || $journey_key === 'journey' ) {
-        wp_safe_redirect( home_url('/journeys/'), 301 );
-        exit;
+        ce_permanent_redirect( home_url( '/journeys/' ), '/journey/' );
     }
     // Invalid slug — show a styled error page
     status_header(404);

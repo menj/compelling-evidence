@@ -173,8 +173,7 @@ class CE_Feed_Redirector {
             return;
         }
 
-        wp_safe_redirect( $canonical_url, 301 );
-        exit;
+        ce_permanent_redirect( $canonical_url, (string) wp_parse_url( $request_uri, PHP_URL_PATH ) );
     }
 
     /**

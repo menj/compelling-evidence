@@ -132,8 +132,7 @@ function ce_redirect_renamed_article_slugs() {
     }
     $post = get_page_by_path( $map[ $m[1] ], OBJECT, [ 'ce_article', 'post' ] );
     $url  = $post ? get_permalink( $post ) : home_url( '/articles/' . $map[ $m[1] ] . '/' );
-    wp_safe_redirect( $url, 301 );
-    exit;
+    ce_permanent_redirect( $url, '/' . $path . '/' );
 }
 add_action( 'template_redirect', 'ce_redirect_renamed_article_slugs', 5 );
 
