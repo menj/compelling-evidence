@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.22.0
-Stable tag: 2.22.0
+Version: 2.23.0
+Stable tag: 2.23.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -39,7 +39,7 @@ All fonts are self-hosted. With default settings the theme makes no request to a
 * Optional first-party analytics, off until you switch it on.
 * Social profile icons, unlisted posts and a configurable reading progress bar.
 * RTL Arabic with the KFGQPC HAFS Uthmanic Script for Quran text. Malay (ms_MY) translation included.
-* A Theme Options page with 12 tabs.
+* A Theme Options page with 13 tabs.
 
 == Usage ==
 
@@ -50,6 +50,7 @@ Open Appearance > CE Theme Options. Each tab opens with a short note on what it 
 * Colors: 7 brand colours in a picker grid. A colour left at its default prints nothing.
 * Typography: click a card to pick the heading, reading and label faces; pick a size scale.
 * Links & Tooltips: crosslinks, links to other sites, murtadd.org counterparts and glossary tooltips. Sliders show the value they will save.
+* Reading: the abstract box (eight styles, colours, font, corner radius), the citation box (20 styles, copy button, six exports) and the end mark (symbol, colour, shortest piece). All three are on by default.
 * Media: lightbox, automatic Pexels lead images (off by default, needs your own key) and image import.
 * Quiz & Journeys: quiz on or off, answers per question, cards per row.
 * Engagement: votes, resonance, home page search, archive page size.
@@ -159,6 +160,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.23.0 - December 2026 =
+* Three reading features that were separate plugins now belong to the theme and are on by default. The abstract box ([abstract title="Abstract"]…[/abstract]) comes in eight styles. A citation box at the foot of articles, reader questions and posts gives the page in 20 citation styles, with a copy button and exports to BibTeX, RIS, EndNote, CSL JSON, CFF and Dublin Core; the author is the site name. An end mark closes the last paragraph. Everything is set on the new Reading tab.
 
 = 2.22.0 - December 2026 =
 * Every permanent redirect (301) now goes through Rank Math. With Rank Math or its Redirections module off, the theme sends none; WordPress core's own canonical redirects are the only ones left. Affected: the old purpose-of-life and does-god-exist addresses, renamed article slugs, replaced articles, the rights-freedom placeholders, the sitemap.xml aliases, the feed addresses and a bare /journey/. The readable search address no longer redirects /?s=term.
@@ -671,6 +675,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.23.0 =
+Replace the theme files. If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that feature to it; deactivate the plugin to use the theme's own. Settings are on the new Reading tab.
 
 = 2.22.0 =
 Turn on Rank Math, Redirections, before you upload, or the old addresses stop redirecting. The theme sends no 301 of its own.

@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.23.0 from v2.22.0
+
+Replace the theme files. Nothing else to do.
+
+Articles, reader questions and posts end with a "Cite this page" box and a small symbol, and the `[abstract]` and `[cite]` shortcodes work. Everything is on the new Reading tab. If the Abstract Box, CitePress or Endmark plugin is still active, the theme leaves that feature to it; deactivate the plugin to use the theme's own, then check Reading. The plugins' own settings are not imported.
+
 ## Upgrading to v2.22.0 from v2.21.0
 
 Replace the theme files. One step: in Rank Math, switch Redirections on.

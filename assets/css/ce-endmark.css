@@ -1,0 +1,8 @@
+/* The end mark. Colour: CE Theme Options, Reading; empty follows the accent. */
+.ce-endmark {
+	display: inline;
+	margin-inline-start: 0.25em;
+	white-space: nowrap;
+	line-height: 1;
+	color: var(--ce-endmark-colour, var(--accent, #e8455a));
+}

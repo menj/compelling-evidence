@@ -91,6 +91,8 @@ $reading_secs = $word_count * 0.3; // approx seconds for progress tracking
           <?php ce_render_resonance(); ?>
         </div>
 
+        <?php ce_the_citation(); ?>
+
       </div>
 
       <!-- Sidebar -->

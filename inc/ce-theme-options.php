@@ -156,6 +156,8 @@ function ce_theme_opts_tabs(): array {
             'usage' => __( 'Click a card to choose the face for headings, for reading text and for small labels. Every face is self-hosted, so no font is fetched from another server. The size scale changes body text only; headings and controls keep their sizes.', 'compelling-evidence' ) ],
         'links'       => [ 'label' => __( 'Links & Tooltips', 'compelling-evidence' ),  'icon' => 'dashicons-admin-links',
             'usage' => __( 'Automatic links inside article and answer text: crosslinks to this site, links to the other sites, murtadd.org counterparts and glossary tooltips. Drag a slider to set a limit; the number beside it is the value that will be saved. Links never go into headings, quotations, Quran or hadith blocks.', 'compelling-evidence' ) ],
+        'reading'     => [ 'label' => __( 'Reading', 'compelling-evidence' ),           'icon' => 'dashicons-book-alt',
+            'usage' => __( 'The abstract box, the citation box and the end mark. All three are on by default. Colours start at the theme palette; change one and the box follows. The citation box always names the site as author.', 'compelling-evidence' ) ],
         'media'       => [ 'label' => __( 'Media', 'compelling-evidence' ),             'icon' => 'dashicons-format-image',
             'usage' => __( 'The lightbox, automatic lead images from Pexels and the import of registered article images into the Media Library. Automatic images stay off until you switch them on and add a Pexels key. Use the buttons below the settings to import or place images now.', 'compelling-evidence' ) ],
         'quiz'        => [ 'label' => __( 'Quiz & Journeys', 'compelling-evidence' ),   'icon' => 'dashicons-forms',
@@ -705,6 +707,8 @@ function ce_get_tab_fields( $tab ) {
               'options' => [ '0.9' => __( 'Compact (90%)', 'compelling-evidence' ), '1.0' => __( 'Default (100%)', 'compelling-evidence' ), '1.1' => __( 'Large (110%)', 'compelling-evidence' ), '1.2' => __( 'Extra Large (120%)', 'compelling-evidence' ) ],
               'desc' => __( 'Scales all body text proportionally. Headings and UI elements remain fixed.', 'compelling-evidence' ) ],
         ],
+
+        'reading' => ce_reading_tab_fields(),
 
         'quiz' => [
             [ 'id' => 'ce_quiz_enabled',         'label' => __( 'Enable persona quiz', 'compelling-evidence' ),           'type' => 'checkbox', 'default' => '1', 'section' => __( 'Quiz', 'compelling-evidence' ), 'desc' => __( 'When disabled, /quiz/ redirects to /journeys/ overview.', 'compelling-evidence' ) ],

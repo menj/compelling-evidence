@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.23.0] - December 2026
+
+Three reading features join the theme, on by default. No option key renamed, no stored article text changed.
+
+### Added
+- `inc/ce-reading.php`, `inc/ce-abstract-box.php`, `inc/ce-citation.php`, `inc/ce-endmark.php`: the abstract box (`[abstract]`, eight styles, structured data), the citation box (`[cite]`, 20 styles from `inc/data/ce-citation-formats.json`, a copy button and six exports) and the end mark. Each began as a plugin of the owner's (Abstract Box 2.2.9, CitePress 3.0.1, Endmark 4.4.0) and steps aside while that plugin is active. The owner asked for them built in and on by default on 2026-12-17.
+- A Reading tab in CE Theme Options, the thirteenth. Options: `ce_abstract_*`, `ce_cite_*` (one checkbox per style and per export) and `ce_endmark_*`. Colours start at the theme palette.
+- `assets/css/ce-abstract-box.css`, `ce-citation.css`, `ce-endmark.css` and `assets/js/ce-citation.js`, loaded only on a page that uses them.
+- `tests/reading-test.php`.
+
+### Changed
+- `single-ce_article.php`, `single.php` and `single-ce_question.php` print the citation box. The author is the site name; no personal name appears.
+- The Abstract Box plugin's schema filters in `inc/ce-seo.php` stay for a site that still runs the plugin.
+
+### Not carried over
+- CitePress's analytics and consent table, its inline and bibliography shortcodes and its extra meta tags; Abstract Box's block-editor block.
+
 ## [2.22.0] - December 2026
 
 Every 301 goes through Rank Math. No option key renamed, no setting removed, no stored article text changed.

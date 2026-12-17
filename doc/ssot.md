@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.22.0  
+**Version:** 2.23.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -25,7 +25,7 @@ This document is authoritative. When any other file conflicts with a rule stated
 | Parent version tested | Twenty Twenty-Five 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | PHP minimum | 8.4 |
 | Author for schema | Mohd Elfie Nieshaem Juferi, https://menj.bio, fixed in `inc/ce-seo.php` whatever the Author Name field holds |
-| Settings screen | Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), 12 tabs; one `ce_*` option per setting |
+| Settings screen | Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), 13 tabs; one `ce_*` option per setting |
 | Content | 145 articles in 10 batches (`inc/articles/`, manifest 2.8.4), 11 topics, 14 journeys, 93 glossary terms |
 | `.htaccess` markers | `Block xmlrpc.php` (shared) and `Compelling Evidence: block direct file access` (`CE_SEC_FILES_MARKER`) |
 | Drop-in marker | `Compelling Evidence error page drop-in` (`CE_ERR_MARKER`); static copies in `wp-content/compelling-evidence-errors/` |
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.22.0.zip v2.22.0   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.23.0.zip v2.23.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -569,6 +569,8 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 **Rank Math.** When Rank Math is active it owns titles, meta descriptions, canonical tags, Open Graph, robots.txt and Article schema; the theme prints none of these, so no page carries two of them.
 
 **Owner decision, 2026-12-17** ("every 301 goes through Rank Math, if RM is off then 301 just doesnot exist with the exception of Wordpress core's own canonical redirects"): the theme sends no 301 of its own. `ce_permanent_redirect()` in `inc/ce-redirects.php` is the only sender and stands down unless Rank Math's Redirections module is on. A new redirect uses it. Admin screens' own redirects are not permanent redirects.
+
+**Owner decision, 2026-12-17** ("build it in, should be enabled by default", about the Abstract Box, CitePress and Endmark plugins, which the owner wrote): the three are built into the theme as the Reading features and are on by default. The citation author is the site name, never a personal name (the owner's rule on names in HTML). The structured data author stays fixed in `inc/ce-seo.php`. CitePress analytics and consent are not carried over.
 
 **URLs and crawling.** One URL per piece of content: placeholder pages that duplicate a topic 301 to it. Canonicals must point at the URL actually served, never at a redirect. robots.txt allows /wp-includes/ (CSS and JS Google needs to render) and disallows internal search results. The core XML sitemap excludes redirecting and noindexed pages. My Progress is noindexed.
 

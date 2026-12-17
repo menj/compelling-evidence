@@ -51,6 +51,8 @@ get_header();
       </div>
     </div>
 
+    <?php ce_the_citation(); ?>
+
     <footer class="qa-single-footer">
       <div class="qa-meta">
         <span>Asked <?php echo esc_html( human_time_diff( get_the_time( 'U' ) ) ); ?> ago</span>
