@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.21.0
-Stable tag: 2.21.0
+Version: 2.22.0
+Stable tag: 2.22.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -159,6 +159,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.22.0 - December 2026 =
+* Every permanent redirect (301) now goes through Rank Math. With Rank Math or its Redirections module off, the theme sends none; WordPress core's own canonical redirects are the only ones left. Affected: the old purpose-of-life and does-god-exist addresses, renamed article slugs, replaced articles, the rights-freedom placeholders, the sitemap.xml aliases, the feed addresses and a bare /journey/. The readable search address no longer redirects /?s=term.
 
 = 2.21.0 - December 2026 =
 * Every Bible reference in an article, such as John 14:16 or Matthew 25:31 to 46, is now a link to the verse on The Bible Exposed (thebible.exposed). A range links to its first verse. The article text itself is unchanged.
@@ -668,6 +671,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.22.0 =
+Turn on Rank Math, Redirections, before you upload, or the old addresses stop redirecting. The theme sends no 301 of its own.
 
 = 2.21.0 =
 Replace the theme files and purge any page cache. Bible references in articles link to thebible.exposed.

@@ -109,6 +109,7 @@ require_once get_stylesheet_directory() . '/inc/ce-unlist.php';
 require_once get_stylesheet_directory() . '/inc/ce-plugin-compat.php';
 require_once get_stylesheet_directory() . '/inc/ce-login.php';
 require_once get_stylesheet_directory() . '/inc/ce-rankmath.php';
+require_once get_stylesheet_directory() . '/inc/ce-redirects.php';
 require_once get_stylesheet_directory() . '/inc/ce-theme-options.php';
 require_once get_stylesheet_directory() . '/inc/ce-error-pages.php';
 
@@ -160,8 +161,7 @@ function ce_legacy_redirects() {
         'does-god-exist'              => '/articles/does-god-exist/',
     ];
     if ( isset( $map[ $request ] ) ) {
-        wp_safe_redirect( home_url( $map[ $request ] ), 301 );
-        exit;
+        ce_permanent_redirect( home_url( $map[ $request ] ), '/' . $request . '/' );
     }
 }
 add_action( 'template_redirect', 'ce_legacy_redirects' );
@@ -970,8 +970,7 @@ function ce_sitemap_alias_redirect() {
         $target = home_url( '/wp-sitemap.xml' );
     }
     if ( '' !== $target ) {
-        wp_safe_redirect( $target, 301 );
-        exit;
+        ce_permanent_redirect( $target, '/' . strtolower( trim( $path, '/' ) ) . '/' );
     }
 }
 add_action( 'template_redirect', 'ce_sitemap_alias_redirect', 1 );
@@ -1355,8 +1354,7 @@ function ce_redirect_topic_placeholder_pages() {
     if ( preg_match( '/^rights-freedom(-\d+)?$/', (string) $slug ) ) {
         $target = get_term_link( 'rights-freedom', 'ce_topic' );
         if ( ! is_wp_error( $target ) ) {
-            wp_safe_redirect( $target, 301 );
-            exit;
+            ce_permanent_redirect( $target, '/' . $slug . '/' );
         }
     }
 }

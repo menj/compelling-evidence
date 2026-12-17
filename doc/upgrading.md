@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.22.0 from v2.21.0
+
+Replace the theme files. One step: in Rank Math, switch Redirections on.
+
+The theme sends no 301 of its own. The old addresses, renamed article slugs, replaced articles, the sitemap aliases and the feed addresses redirect only while Rank Math, with its Redirections module, is active. The theme adds each one to Rank Math's list the first time it is visited, so it appears under Rank Math, Redirections. With Rank Math off those addresses answer 404 or serve their page. `/?s=term` is no longer redirected.
+
 ## Upgrading to v2.21.0 from v2.20.1
 
 Replace the theme files. Nothing else to do. Purge any page cache so cached articles show the new links.

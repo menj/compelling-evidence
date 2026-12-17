@@ -1,18 +1,17 @@
 <?php
 /**
- * Pretty search URLs: /?s=term becomes /search/term/.
+ * Pretty search URLs: the theme links to /search/term/.
  *
  * Native replacement for the "Pretty Search Permalinks" plugin (wp-seo-search
  * 1.3), with three corrections: terms are encoded with rawurlencode(), so a
  * space becomes %20 and never a literal plus sign inside a path; empty
- * searches are left alone instead of redirecting to a bare /search/; and the
- * redirect is a 301 so browsers and crawlers settle on one URL.
+ * searches are left alone instead of redirecting to a bare /search/. Since
+ * 2.22.0 /?s=term is not redirected at all: every 301 goes through Rank Math.
  *
  * Since 2.16.0: the base can also be set in Settings > Permalinks, as the
  * plugin allowed; ?s=term&paged=2 keeps its page (/search/term/page/2/);
  * and rewrite rules are flushed once when the theme version changes.
  *
- * Steps aside when the plugin is active, so the two never double-redirect.
  *
  * @package CE_Theme
  * @since   2.6.33
@@ -60,36 +59,11 @@ function ce_set_search_base(): void {
 }
 add_action( 'init', 'ce_set_search_base', 1 );
 
-/**
- * 301 from the query-string form to the path form.
+/*
+ * There is no redirect from /?s=term to /base/term/. Every 301 goes through
+ * Rank Math (inc/ce-redirects.php), and one redirect per search term does not
+ * belong in its list. The search form and the theme's links use the readable address.
  */
-function ce_pretty_search_redirect(): void {
-	global $wp_rewrite;
-	if ( ! ce_pretty_search_active() || ! is_search() || is_admin() || ! $wp_rewrite->using_permalinks() ) {
-		return;
-	}
-	$term = get_query_var( 's' );
-	if ( ! is_string( $term ) || '' === trim( $term ) ) {
-		return;
-	}
-	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
-	if ( false !== strpos( $path, '/' . ce_search_base() . '/' ) ) {
-		return;
-	}
-	$paged = max( 1, (int) get_query_var( 'paged' ) );
-	$tail  = $paged > 1 ? 'page/' . $paged . '/' : '';
-	$url   = home_url( '/' . ce_search_base() . '/' . rawurlencode( $term ) . '/' . $tail );
-	// Every other argument stays, arrays such as post_type[] included.
-	$args = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- carried over to the new address, encoded below.
-	unset( $args['s'], $args['paged'] );
-	if ( $args ) {
-		$url .= '?' . http_build_query( $args, '', '&', PHP_QUERY_RFC3986 );
-	}
-	wp_safe_redirect( $url, 301 );
-	exit;
-}
-add_action( 'template_redirect', 'ce_pretty_search_redirect', 5 );
 
 /**
  * Flush rewrite rules once when the base changes.

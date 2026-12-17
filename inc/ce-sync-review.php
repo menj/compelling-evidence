@@ -670,8 +670,7 @@ function ce_superseded_redirect(): void {
 		$pairs = ce_superseded_pairs();
 		$id    = (int) get_queried_object_id();
 		if ( isset( $pairs[ $id ] ) ) {
-			wp_safe_redirect( get_permalink( $pairs[ $id ] ), 301 );
-			exit;
+			ce_permanent_redirect( get_permalink( $pairs[ $id ] ), (string) wp_parse_url( get_permalink( $id ), PHP_URL_PATH ) );
 		}
 		return;
 	}
@@ -698,8 +697,7 @@ function ce_superseded_redirect(): void {
 		if ( isset( $pairs[ $slug ] ) ) {
 			$new = get_posts( [ 'name' => $pairs[ $slug ], 'post_type' => 'ce_article', 'post_status' => 'publish', 'numberposts' => 1 ] );
 			if ( $new ) {
-				wp_safe_redirect( get_permalink( $new[0] ), 301 );
-				exit;
+				ce_permanent_redirect( get_permalink( $new[0] ), '/' . $path . '/' );
 			}
 		}
 	}

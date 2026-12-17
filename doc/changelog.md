@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.22.0] - December 2026
+
+Every 301 goes through Rank Math. No option key renamed, no setting removed, no stored article text changed.
+
+### Changed
+- `inc/ce-redirects.php` (new) holds the one place a permanent redirect is sent, `ce_permanent_redirect( $url, $from )`. It sends the 301 only while Rank Math is active with its Redirections module on, and first adds the pair to Rank Math's own list so Rank Math serves it from then on. With Rank Math off it returns false and the request carries on. Owner's rule of 2026-12-17.
+- These now use it: the legacy purpose-of-life and does-god-exist map and the `/sitemap.xml` and `/sitemaps.xml` aliases (`functions.php`), the `rights-freedom` placeholders (`functions.php`), a bare `/journey/` (`page-journey.php`), renamed article slugs (`inc/ce-content-sync.php`), replaced articles, trashed or not (`inc/ce-sync-review.php`) and feed addresses (`CE_Feed_Redirector`).
+- `/?s=term` is no longer redirected to `/search/term/`. One redirect per search term does not belong in Rank Math's list; the search form and the theme's links use the readable address.
+
+### Added
+- `tests/redirects-test.php`: nothing is sent without Rank Math, no file outside `inc/ce-redirects.php` sends a 301, and the gate holds the only 301.
+
+### Removed
+- `ce_pretty_search_redirect()` and its cases in `tests/search-permalinks-test.php`.
+
 ## [2.21.0] - December 2026
 
 Bible references link to The Bible Exposed. No option key renamed, no setting removed, no stored article text changed.

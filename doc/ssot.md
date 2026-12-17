@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.21.0  
+**Version:** 2.22.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.21.0.zip v2.21.0   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.22.0.zip v2.22.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -568,6 +568,8 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 
 **Rank Math.** When Rank Math is active it owns titles, meta descriptions, canonical tags, Open Graph, robots.txt and Article schema; the theme prints none of these, so no page carries two of them.
 
+**Owner decision, 2026-12-17** ("every 301 goes through Rank Math, if RM is off then 301 just doesnot exist with the exception of Wordpress core's own canonical redirects"): the theme sends no 301 of its own. `ce_permanent_redirect()` in `inc/ce-redirects.php` is the only sender and stands down unless Rank Math's Redirections module is on. A new redirect uses it. Admin screens' own redirects are not permanent redirects.
+
 **URLs and crawling.** One URL per piece of content: placeholder pages that duplicate a topic 301 to it. Canonicals must point at the URL actually served, never at a redirect. robots.txt allows /wp-includes/ (CSS and JS Google needs to render) and disallows internal search results. The core XML sitemap excludes redirecting and noindexed pages. My Progress is noindexed.
 
 **On the page.** One h1 per page; topic pages use the topic name. Card links read "Read more" visually but carry the article title as screen-reader text; icon-only card placeholders are not links. Every theme image has alt text.
@@ -662,7 +664,7 @@ Since 2.18.19 the pass also trashes only posts the sync wrote: each article the 
 |---|---|---|
 | The bundle text changes | Takes the new text, logged | Stays. Listed under Tools with a diff: Take the bundled text, or Keep mine |
 | The bundle drops it | Moved to the Trash | Stays, listed |
-| A `supersedes` pair names it as old, and the new one is published | 301 to the new article at any address, hidden from lists, search, feeds and sitemaps, noindex, then moved to the Trash | Stays, listed |
+| A `supersedes` pair names it as old, and the new one is published | redirect (through Rank Math) to the new article at any address, hidden from lists, search, feeds and sitemaps, noindex, then moved to the Trash | Stays, listed |
 
 Only posts that carry `_ce_seed_key` are ever trashed, and nothing is deleted. A bundled article in the Trash is not created again. `inc/data/supersedes.json` is `{ "ce_article": { "old-slug": "new-slug" } }` and ships empty; the `ce_supersedes` filter can add pairs. The Tools tab has a dry-run card, a log of the last 100 changes and a "Run the review sync now" button. `CE_DISABLE_CONTENT_SYNC` in `wp-config.php` switches off updates, removals, the redirect and the hiding; the button handlers check it straight after the nonce. Removals also stop when a batch fails its checksum or the bundle lists more than 10 percent fewer articles than at the last good sync.
 
