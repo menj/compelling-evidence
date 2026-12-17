@@ -27,12 +27,13 @@ foreach ( $files as $file ) {
 	if ( basename( $file ) === 'ce-redirects.php' ) {
 		continue;
 	}
-	if ( preg_match( '/(wp_redirect|wp_safe_redirect)\([^;]*,\s*301\s*\)/', (string) file_get_contents( $file ) ) ) {
+	if ( preg_match( '/(?:wp_redirect|wp_safe_redirect)\([^;]*,\s*+(?!302\s*\))[^,;()]+\)\s*;/', (string) file_get_contents( $file ) ) ) {
 		$bad[] = basename( $file );
 	}
 }
-check( 'no file outside the gate sends a 301' . ( $bad ? ' (' . implode( ', ', $bad ) . ')' : '' ), ! $bad );
-check( 'the gate holds the only 301', 1 === substr_count( (string) file_get_contents( $root . '/inc/ce-redirects.php' ), 'wp_safe_redirect( $url, 301 )' ) );
+check( 'no file outside the gate sends a status other than a literal 302' . ( $bad ? ' (' . implode( ', ', $bad ) . ')' : '' ), ! $bad );
+$gate = (string) file_get_contents( $root . '/inc/ce-redirects.php' );
+check( 'the gate holds the only redirect call, and it is the 301', 1 === preg_match_all( '/\bwp_(?:safe_)?redirect\(/', $gate ) && 1 === substr_count( $gate, 'wp_safe_redirect( $url, 301 )' ) );
 check( 'functions.php loads the gate', false !== strpos( (string) file_get_contents( $root . '/functions.php' ), "/inc/ce-redirects.php'" ) );
 
 echo $fail ? "\n$fail failed\n" : "\nAll passed\n";

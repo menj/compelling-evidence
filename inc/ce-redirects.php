@@ -26,7 +26,7 @@ function ce_redirections_active(): bool {
 	if ( class_exists( 'RankMath\\Helper' ) && method_exists( 'RankMath\\Helper', 'is_module_active' ) ) {
 		return (bool) \RankMath\Helper::is_module_active( 'redirections' );
 	}
-	return true;
+	return false; // Fail closed: without Rank Math's own check the theme sends nothing.
 }
 
 /**
