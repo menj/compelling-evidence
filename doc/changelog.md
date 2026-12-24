@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.25.0] - December 2026
+
+No option key renamed, no stored article text changed.
+
+### Added
+- Every article and post shows a pullquote: a sentence taken word for word from the piece, in a card with a thin frame and two large quote marks. The 145 shipped articles have hand-chosen sentences in `inc/data/pullquotes.json`. A piece without one, or whose sentence was edited away, gets a plain statement from its own paragraphs; questions, quotations and reported objections are passed over. New files `inc/ce-pullquote.php` and `assets/css/ce-pullquote.css`.
+- A WordPress Pullquote block takes the same design, and a piece that has one gets no second quote.
+- Theme Options, Reading, Pullquotes: `ce_pullquote_enabled` (on by default) and `ce_pullquote_color`.
+
+---
+
 ## [2.24.0] - December 2026
 
 Fixes from a search audit of the live site. No option key renamed, no stored article text changed.

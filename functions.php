@@ -131,6 +131,7 @@ require_once get_stylesheet_directory() . '/inc/ce-reading.php';
 require_once get_stylesheet_directory() . '/inc/ce-abstract-box.php';
 require_once get_stylesheet_directory() . '/inc/ce-citation.php';
 require_once get_stylesheet_directory() . '/inc/ce-endmark.php';
+require_once get_stylesheet_directory() . '/inc/ce-pullquote.php';
 
 // ── AUTO CROSS-LINKING (inline article-to-article links) ─────────────────────
 require_once get_stylesheet_directory() . '/inc/ce-contextual-links.php';

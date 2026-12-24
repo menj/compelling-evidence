@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.24.0 |
+| Version | 2.25.0 |
 | Licence | GNU GPL v3 or later; the full text is in `LICENSE` |
 | Parent | Twenty Twenty-Five, tested with 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | Requires | WordPress 6.7 (tested to 7.1), PHP 8.4 |
@@ -37,7 +37,7 @@ php bin/build-error-pages.php                        # rebuild errors/*.html fro
 node bin/quiz-sim.js                                 # quiz scoring simulation
 python3 bin/build-murtadd-counterparts.py            # rebuild inc/data/murtadd-counterparts.json
 python3 bin/build-quiz-murtadd-links.py              # rebuild inc/data/quiz-murtadd-links.json
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.24.0.zip v2.24.0   # after the release is committed and tagged
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.25.0.zip v2.25.0   # after the release is committed and tagged
 ```
 
 The accessibility check is run apart from that block, because it needs a running copy of the site. Install `playwright` and `axe-core` with `npm i` in a scratch folder, then run it with `NODE_PATH` pointing at that folder's `node_modules`:
@@ -144,7 +144,7 @@ Appearance > CE Theme Options (`themes.php?page=ce-theme-options`), built in `in
 | Colors | 7 brand colours as CSS custom properties | `inc/ce-theme-options.php` (front end), `inc/ce-login.php` (login screen) |
 | Typography | Heading, reading and label faces, size scale | `inc/ce-fonts.php` |
 | Links & Tooltips | Crosslinks, links to other sites, murtadd.org counterparts, glossary tooltips, search addresses | `inc/ce-crosslinks.php`, `inc/ce-contextual-links.php`, `inc/ce-murtadd-counterparts.php`, `inc/ce-search-permalinks.php` |
-| Reading | The abstract box, the citation box and the end mark; every switch on by default | `inc/ce-reading.php`, `inc/ce-abstract-box.php`, `inc/ce-citation.php`, `inc/ce-endmark.php` |
+| Reading | The abstract box, the citation box, pullquotes and the end mark; every switch on by default | `inc/ce-reading.php`, `inc/ce-pullquote.php`, `inc/ce-abstract-box.php`, `inc/ce-citation.php`, `inc/ce-endmark.php` |
 | Media | Lightbox, automatic Pexels lead images (off, needs a key), image import | `inc/ce-media.php`, `inc/ce-media-auto.php` |
 | Quiz & Journeys | Quiz switch, answers per question, cards per row | `page-quiz.php`, `inc/ce-journey-template.php` |
 | Engagement | Votes, resonance, home search, archive page size, reading progress bar | `inc/ce-engagement.php`, `inc/ce-reading-progress.php` |
@@ -173,6 +173,7 @@ Filters the theme provides:
 | `ce_abstract_schema` | The structured data entry for an `[abstract]` |
 | `ce_citation_formats`, `ce_citation_types`, `ce_citation_author` | The 20 citation templates, the post types that get the box, and the author (default the site name) |
 | `ce_endmark_types` | The post types that carry the end mark |
+| `ce_pullquote_types` | The post types that carry a pullquote |
 | `ce_rpb_applies` | Whether the reading progress bar shows on a view |
 | `ce_scripture_links_enabled` | Whether Bible references link to thebible.exposed (default on). `CE_BIBLE_BASE_URL` in `wp-config.php` changes the base address |
 | `ce_search_reserved_bases` | Words the search base may not take |
