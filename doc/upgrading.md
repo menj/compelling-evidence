@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.24.0 from v2.23.0
+
+Replace the theme files and load any admin page once. Purge any page cache.
+
+A browser that already holds a page with the old one-year header keeps it until that copy is cleared. New visits are correct at once. The sample page moves to Drafts.
+
 ## Upgrading to v2.23.0 from v2.22.0
 
 Replace the theme files. Nothing else to do.
@@ -941,7 +947,7 @@ These are plans, not promises. Each item rests on something on record: the code,
 - Convert the desktop-first `max-width` queries in `main.css` and `templates.css` to `min-width`, one block at a time, with 1024 and 1280 screenshots. Found in the 2.18.18 audit.
 - Raise menu items, footer links and small labels to the target and text sizes in the audit table. Found in the 2.18.18 audit.
 - A private login address. The abrahamic and bestofislam themes move the login screen to an address of the owner's choosing; here `inc/ce-login.php` styles the screen only. The October 2026 log shows 327 requests for `/wp-login.php` with an address appended and 1,328 for `/login`.
-- Security headers on front-end responses (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, HSTS as an opt-in). The bestofislam theme sends them from `inc/security-headers.php`; this theme sends only cache headers.
+- Security headers on front-end responses (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, HSTS as an opt-in). The bestofislam theme sends them from `inc/security-headers.php`; this theme sends none.
 - Keep the root `.htaccess` sections on a network when one site leaves the theme. `ce_sec_remove_htaccess()` runs on any site's `switch_theme`, and the shared file then lacks both sections until another site's next sync.
 
 ### Later

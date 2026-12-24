@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.24.0] - December 2026
+
+Fixes from a search audit of the live site. No option key renamed, no stored article text changed.
+
+### Fixed
+- Pages were sent with `Cache-Control: public, max-age=31536000, immutable`, so a returning browser could show a year-old copy. Both cache-header functions are removed from `functions.php`; they never reached the static files they were written for.
+- With Rank Math active, `/journey/`, the Rights & Freedom placeholders, My Progress and reader questions that answer 404 were in the sitemap.
+- With Rank Math active, My Progress was indexable.
+
+### Changed
+- The unedited WordPress sample page is moved to draft once, on the first admin page load by an administrator.
+
+### Added
+- `inc/ce-search-hygiene.php`, `tests/search-hygiene-test.php`.
+
 ## [2.23.0] - December 2026
 
 Three reading features join the theme, on by default. No option key renamed, no stored article text changed.

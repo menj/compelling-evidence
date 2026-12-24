@@ -109,6 +109,7 @@ require_once get_stylesheet_directory() . '/inc/ce-unlist.php';
 require_once get_stylesheet_directory() . '/inc/ce-plugin-compat.php';
 require_once get_stylesheet_directory() . '/inc/ce-login.php';
 require_once get_stylesheet_directory() . '/inc/ce-rankmath.php';
+require_once get_stylesheet_directory() . '/inc/ce-search-hygiene.php';
 require_once get_stylesheet_directory() . '/inc/ce-redirects.php';
 require_once get_stylesheet_directory() . '/inc/ce-theme-options.php';
 require_once get_stylesheet_directory() . '/inc/ce-error-pages.php';
@@ -872,46 +873,6 @@ add_action( 'init', 'ce_journey_rewrite_rules' );
 // Legacy PHP article data files have been migrated to JSON format.
 // Article creation is now handled by ce-content-sync.php using CE_Article_Loader.
 // See: inc/articles/batch-*.json and inc/articles/manifest.json
-
-
-// ── PERFORMANCE: BROWSER CACHE HEADERS ───────────────────────────────────────
-// Sets aggressive cache lifetimes on static assets — fixes PageSpeed "Use efficient cache lifetimes"
-
-function ce_browser_cache_headers() {
-    if ( is_admin() ) return;
-
-    // 1 year for fonts, images, versioned CSS/JS
-    header( 'Cache-Control: public, max-age=31536000, immutable', false );
-    header( 'Vary: Accept-Encoding', false );
-}
-add_action( 'send_headers', 'ce_browser_cache_headers' );
-
-// Fine-grained cache per asset type via wp_headers filter
-function ce_asset_cache_headers( $headers ) {
-    if ( is_admin() ) return $headers;
-
-    // Sanitise before regex match — preg_match itself is safe but the
-    // value can be logged downstream by other filters, and consistency
-    // with the rest of the theme matters.
-    $uri = isset( $_SERVER['REQUEST_URI'] )
-        ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
-        : '';
-
-    // Versioned assets (woff2, css?ver=, js?ver=, png, jpg)
-    if ( preg_match( '/\.(woff2|woff|ttf|otf|eot)(\?|$)/', $uri ) ) {
-        $headers['Cache-Control'] = 'public, max-age=31536000, immutable';
-        $headers['Expires']       = gmdate( 'D, d M Y H:i:s', time() + 31536000 ) . ' GMT';
-    } elseif ( preg_match( '/\.(css|js)\?ver=/', $uri ) ) {
-        $headers['Cache-Control'] = 'public, max-age=31536000, immutable';
-        $headers['Expires']       = gmdate( 'D, d M Y H:i:s', time() + 31536000 ) . ' GMT';
-    } elseif ( preg_match( '/\.(png|jpg|jpeg|webp|svg|ico)(\?|$)/', $uri ) ) {
-        $headers['Cache-Control'] = 'public, max-age=2592000'; // 30 days
-        $headers['Expires']       = gmdate( 'D, d M Y H:i:s', time() + 2592000 ) . ' GMT';
-    }
-
-    return $headers;
-}
-add_filter( 'wp_headers', 'ce_asset_cache_headers' );
 
 
 // ── PERFORMANCE: REMOVE UNUSED PRECONNECT HINTS ──────────────────────────────
