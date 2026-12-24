@@ -19,7 +19,7 @@ This document describes the update steps, the notes for each version that needs 
 
 Replace the theme files and load any admin page once. Purge any page cache.
 
-A browser that already holds a page with the old one-year header keeps it until that copy is cleared. New visits are correct at once. The sample page moves to Drafts.
+A browser that already holds a page with the old one-year header keeps it until that copy is cleared. New visits are correct at once. An untouched WordPress sample page moves to Drafts. One you edited stays published; draft it yourself if you do not want it.
 
 ## Upgrading to v2.23.0 from v2.22.0
 

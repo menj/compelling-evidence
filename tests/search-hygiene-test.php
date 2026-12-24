@@ -38,6 +38,16 @@ check( 'a published question stays', false !== entry( 'ce_question', 'q' ) );
 $GLOBALS['page'] = 'my-progress';
 $r = ce_rankmath_private_robots( array( 'index' => 'index' ) );
 check( 'My Progress is noindex under Rank Math', 'noindex' === $r['index'] );
-check( 'no immutable Cache-Control is set on pages', false === strpos( file_get_contents( dirname( __DIR__ ) . '/functions.php' ), 'immutable' ) );
+// No theme file may send a lifetime over a day, or "immutable", from PHP.
+$long = array();
+foreach ( array_merge( glob( dirname( __DIR__ ) . '/*.php' ), glob( dirname( __DIR__ ) . '/inc/*.php' ) ) as $file ) {
+	preg_match_all( '/Cache-Control[^\n]*/i', file_get_contents( $file ), $lines );
+	foreach ( $lines[0] as $line ) {
+		if ( false !== stripos( $line, 'immutable' ) || ( preg_match( '/max-age=(\d+)/', $line, $m ) && (int) $m[1] > 86400 ) ) {
+			$long[] = basename( $file ) . ': ' . trim( $line );
+		}
+	}
+}
+check( 'no PHP response gets a long-lived Cache-Control ' . implode( ' ', $long ), ! $long );
 
 exit( $fail ? 1 : 0 );

@@ -344,7 +344,7 @@ On front page only, two Arabic fonts are preloaded in `header.php`:
 
 ### Cache Strategy
 
-The theme sends no cache header on pages. PHP never serves its fonts, styles, scripts or images, so long lifetimes for those belong in the server configuration. Assets carry `?ver=` with the theme version.
+The theme sends no cache header on pages. The web server delivers its fonts, styles, scripts and images, so long lifetimes for those belong in the server configuration. The one file PHP serves is `/favicon.ico`, for a day (`ce_serve_favicon()`). Assets carry `?ver=` with the theme version.
 
 ---
 
