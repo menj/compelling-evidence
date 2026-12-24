@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.23.0 |
+| Version | 2.24.0 |
 | Licence | GNU GPL v3 or later; the full text is in `LICENSE` |
 | Parent | Twenty Twenty-Five, tested with 1.5 (`CE_PARENT_TESTED_VERSION`) |
 | Requires | WordPress 6.7 (tested to 7.1), PHP 8.4 |
@@ -37,7 +37,7 @@ php bin/build-error-pages.php                        # rebuild errors/*.html fro
 node bin/quiz-sim.js                                 # quiz scoring simulation
 python3 bin/build-murtadd-counterparts.py            # rebuild inc/data/murtadd-counterparts.json
 python3 bin/build-quiz-murtadd-links.py              # rebuild inc/data/quiz-murtadd-links.json
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.23.0.zip v2.23.0   # after the release is committed and tagged
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.24.0.zip v2.24.0   # after the release is committed and tagged
 ```
 
 The accessibility check is run apart from that block, because it needs a running copy of the site. Install `playwright` and `axe-core` with `npm i` in a scratch folder, then run it with `NODE_PATH` pointing at that folder's `node_modules`:
@@ -60,7 +60,7 @@ A release bumps `Version` in `style.css` (the only version source; PHP reads it 
 
 1. `functions.php` reads its own `require_once` list and checks that every `inc/` file is readable before it loads any (`ce_incomplete_theme()`). A missing file stops the load.
 2. The files load inside `try`, so a half-written file (a `ParseError`) stops it too. Either way visitors get a 503 "Back shortly" page with `Retry-After: 300`, `no-store` and noindex; the log gets one line per problem every ten minutes. The login screen, AJAX, cron and the command line go on without it. `functions.php` cannot guard its own parse.
-3. The modules load in this order: ce-db, ce-gone, ce-security-detector, ce-lock, ce-security, ce-housekeeping, ce-engagement, ce-seo, ce-schema, ce-journey-assets, ce-journey-template, ce-standalone-faq, ce-aeo, ce-article-anatomy, ce-secondary-pages, ce-migration-2-2-0, ce-migration-2-2-74, ce-analytics, ce-parent-compat, ce-fonts, ce-icons, ce-404, ce-media, ce-image-sitemap, ce-media-auto, ce-search-permalinks, ce-social-icons, ce-reading-progress, ce-unlist, ce-plugin-compat, ce-login, ce-rankmath, ce-redirects, ce-theme-options, ce-error-pages, class-ce-article-loader, class-ce-feed-redirector, ce-sync-review, ce-content-sync, ce-quran-text, ce-scripture-links, ce-reading, ce-abstract-box, ce-citation, ce-endmark, ce-contextual-links, ce-crosslinks, ce-murtadd-counterparts, ce-glossary, ce-question-cpt.
+3. The modules load in this order: ce-db, ce-gone, ce-security-detector, ce-lock, ce-security, ce-housekeeping, ce-engagement, ce-seo, ce-schema, ce-journey-assets, ce-journey-template, ce-standalone-faq, ce-aeo, ce-article-anatomy, ce-secondary-pages, ce-migration-2-2-0, ce-migration-2-2-74, ce-analytics, ce-parent-compat, ce-fonts, ce-icons, ce-404, ce-media, ce-image-sitemap, ce-media-auto, ce-search-permalinks, ce-social-icons, ce-reading-progress, ce-unlist, ce-plugin-compat, ce-login, ce-rankmath, ce-search-hygiene, ce-redirects, ce-theme-options, ce-error-pages, class-ce-article-loader, class-ce-feed-redirector, ce-sync-review, ce-content-sync, ce-quran-text, ce-scripture-links, ce-reading, ce-abstract-box, ce-citation, ce-endmark, ce-contextual-links, ce-crosslinks, ce-murtadd-counterparts, ce-glossary, ce-question-cpt.
 4. On `init` (priority 99) the first request of a new version runs the dev-file clean-up and the `.htaccess` sync, each under the lock in `inc/ce-lock.php`. On `admin_init` the content sync and the one-time page and migration modules run.
 
 ### File map
@@ -344,7 +344,7 @@ On front page only, two Arabic fonts are preloaded in `header.php`:
 
 ### Cache Strategy
 
-`Cache-Control: public, max-age=31536000, immutable` set via `send_headers` and `wp_headers` hooks for fonts and versioned CSS/JS. 30-day cache for images.
+The theme sends no cache header on pages. The web server delivers its fonts, styles, scripts and images, so long lifetimes for those belong in the server configuration. The one file PHP serves is `/favicon.ico`, for a day (`ce_serve_favicon()`). Assets carry `?ver=` with the theme version.
 
 ---
 

@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.23.0  
+**Version:** 2.24.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.23.0.zip v2.23.0   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.24.0.zip v2.24.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -637,7 +637,7 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 
 ## 27. Rank Math (since 2.6.36)
 
-**Precedence.** Where Rank Math and the theme overlap, Rank Math wins; the theme supplies a value only where Rank Math's is empty (`inc/ce-rankmath.php`).
+**Precedence.** Where Rank Math and the theme overlap, Rank Math wins; the theme supplies a value only where Rank Math's is empty (`inc/ce-rankmath.php`). Rank Math ignores `wp_robots` and the core sitemap filters, so `inc/ce-search-hygiene.php` repeats the rules for it: My Progress is noindexed; the redirecting pages, My Progress, the sample page and unreviewed questions stay out of its sitemap.
 - Title, meta description, canonical: printed by Rank Math. Empty values are filled through `rank_math/frontend/title`, `rank_math/frontend/description` and `rank_math/frontend/canonical` from `ce_get_meta_description()` and `ce_get_canonical_url()`.
 - JSON-LD: Rank Math's graph is the only block. `ce_rankmath_json_ld()` (`rank_math/json_ld`) merges the theme graph into it. A theme node whose `@id` Rank Math already has fills that node's empty properties. For the families Rank Math builds (Article, Organization, WebSite, BreadcrumbList, WebPage and its subtypes) the theme adds no second node: it fills the empty properties of Rank Math's (citations, figures, mentions; a plain WebPage takes the page's subtype, such as QAPage), and theme references are pointed at Rank Math's `@id`. Every other theme node is added under its own `@id`. `ce_schema_jsonld()` prints the theme graph only without Rank Math.
 - robots.txt, sitemaps, Open Graph: Rank Math only.

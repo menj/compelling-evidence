@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.23.0
-Stable tag: 2.23.0
+Version: 2.24.0
+Stable tag: 2.24.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -160,6 +160,11 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.24.0 - December 2026 =
+* Returning readers get the current version of a page. The theme had told browsers to keep every page for a year.
+* With Rank Math active, redirecting pages, unreviewed reader questions and My Progress no longer sit in the sitemap, and My Progress is hidden from search.
+* The untouched WordPress sample page is moved to draft.
 
 = 2.23.0 - December 2026 =
 * Three reading features that were separate plugins now belong to the theme and are on by default. The abstract box ([abstract title="Abstract"]…[/abstract]) comes in eight styles. A citation box at the foot of articles, reader questions and posts gives the page in 20 citation styles, with a copy button and exports to BibTeX, RIS, EndNote, CSL JSON, CFF and Dublin Core; the author is the site name. An end mark closes the last paragraph. Everything is set on the new Reading tab.
@@ -675,6 +680,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.24.0 =
+Replace the theme files, load any admin page once, then purge any page cache.
 
 = 2.23.0 =
 Replace the theme files. If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that feature to it; deactivate the plugin to use the theme's own. Settings are on the new Reading tab.
