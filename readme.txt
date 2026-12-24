@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.24.0
-Stable tag: 2.24.0
+Version: 2.25.0
+Stable tag: 2.25.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -51,6 +51,7 @@ Open Appearance > CE Theme Options. Each tab opens with a short note on what it 
 * Typography: click a card to pick the heading, reading and label faces; pick a size scale.
 * Links & Tooltips: crosslinks, links to other sites, murtadd.org counterparts and glossary tooltips. Sliders show the value they will save.
 * Reading: the abstract box (eight styles, colours, font, corner radius), the citation box (20 styles, copy button, six exports) and the end mark (symbol, colour, shortest piece). All three are on by default.
+* Reading also covers pullquotes: a framed card in every article and post, on by default, with a switch and a frame colour.
 * Media: lightbox, automatic Pexels lead images (off by default, needs your own key) and image import.
 * Quiz & Journeys: quiz on or off, answers per question, cards per row.
 * Engagement: votes, resonance, home page search, archive page size.
@@ -160,6 +161,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.25.0 - December 2026 =
+* Every article and post carries a pullquote: one sentence from the piece in a framed card. Theme Options, Reading turns it off or changes the frame colour.
 
 = 2.24.0 - December 2026 =
 * Returning readers get the current version of a page. The theme had told browsers to keep every page for a year.
@@ -680,6 +684,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.25.0 =
+Replace the theme files, then purge any page cache.
 
 = 2.24.0 =
 Replace the theme files, load any admin page once, then purge any page cache.

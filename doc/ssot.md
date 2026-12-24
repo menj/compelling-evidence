@@ -1,7 +1,7 @@
 # SSOT: Single Source of Truth
 ## Compelling Evidence theme: system design, naming conventions, configuration rules
 
-**Version:** 2.24.0  
+**Version:** 2.25.0  
 **Location:** `doc/ssot.md`
 
 This document is authoritative. When any other file conflicts with a rule stated here, this document is correct and the other file should be updated.
@@ -307,7 +307,7 @@ Main branch is `main`. Version tags follow semantic versioning prefixed with `v`
 
 Distribution zip is built with `git archive`, which honours the `export-ignore` lines in `.gitattributes` (`.claude/`, `bin/`, `tests/`, `phpcs.xml.dist`, `.gitattributes`, `.gitignore`):
 ```bash
-git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.24.0.zip v2.24.0   # the release tag, as in doc/readme.md
+git archive --format=zip --prefix=compelling-evidence/ -o compelling-evidence-2.25.0.zip v2.25.0   # the release tag, as in doc/readme.md
 ```
 
 ---
@@ -571,6 +571,8 @@ Reference documents: Google's SEO Starter Guide and Google's list of structured 
 **Owner decision, 2026-12-17** ("every 301 goes through Rank Math, if RM is off then 301 just doesnot exist with the exception of Wordpress core's own canonical redirects"): the theme sends no 301 of its own. `ce_permanent_redirect()` in `inc/ce-redirects.php` is the only sender and stands down unless Rank Math's Redirections module is on. A new redirect uses it. Admin screens' own redirects are not permanent redirects.
 
 **Owner decision, 2026-12-17** ("build it in, should be enabled by default", about the Abstract Box, CitePress and Endmark plugins, which the owner wrote): the three are built into the theme as the Reading features and are on by default. The citation author is the site name, never a personal name (the owner's rule on names in HTML). The structured data author stays fixed in `inc/ce-seo.php`. CitePress analytics and consent are not carried over.
+
+**Owner decision, 2026-12-24** ("pullquotes in the theme should be similar to this and match the theme colours and layout accordingly. ensure that an article has at least one pullquote"): every article and post shows a pullquote. The sentence is word for word from the piece, chosen by hand in `inc/data/pullquotes.json`; a new article should get an entry there. A quote never lifts an objection the article answers.
 
 **URLs and crawling.** One URL per piece of content: placeholder pages that duplicate a topic 301 to it. Canonicals must point at the URL actually served, never at a redirect. robots.txt allows /wp-includes/ (CSS and JS Google needs to render) and disallows internal search results. The core XML sitemap excludes redirecting and noindexed pages. My Progress is noindexed.
 

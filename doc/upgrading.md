@@ -15,6 +15,12 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.25.0 from v2.24.0
+
+Replace the theme files and purge any page cache.
+
+Every article and post now shows a pullquote. To turn it off, open CE Theme Options, Reading, Pullquotes.
+
 ## Upgrading to v2.24.0 from v2.23.0
 
 Replace the theme files and load any admin page once. Purge any page cache.

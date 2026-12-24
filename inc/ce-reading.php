@@ -83,6 +83,8 @@ function ce_reading_settings(): array {
 		'citation_auto'      => [ 'ce_cite_auto', '1' ],
 		'citation_style'     => [ 'ce_cite_style', 'apa' ],
 		'citation_copy'      => [ 'ce_cite_copy', '1' ],
+		'pullquote_on'       => [ 'ce_pullquote_enabled', '1' ],
+		'pullquote_colour'   => [ 'ce_pullquote_color', '#e8455a' ],
 		'endmark_on'         => [ 'ce_endmark_enabled', '1' ],
 		'endmark_symbol'     => [ 'ce_endmark_symbol', '∎' ],
 		'endmark_min_words'  => [ 'ce_endmark_min_words', '0' ],
@@ -282,6 +284,9 @@ function ce_reading_tab_fields(): array {
 	return array_merge(
 		$fields,
 		[
+			[ 'id' => 'ce_pullquote_enabled', 'label' => __( 'Show a pullquote in every article', 'compelling-evidence' ), 'type' => 'checkbox', 'default' => '1', 'section' => __( 'Pullquotes', 'compelling-evidence' ),
+				'desc' => __( 'One sentence from the article, set in a framed card. An article with a WordPress Pullquote block of its own keeps that one instead.', 'compelling-evidence' ) ],
+			[ 'id' => 'ce_pullquote_color', 'label' => __( 'Frame colour', 'compelling-evidence' ), 'type' => 'color', 'default' => '#e8455a', 'desc' => __( 'Left at the default, the frame follows the theme accent.', 'compelling-evidence' ) ],
 			[ 'id' => 'ce_endmark_enabled', 'label' => __( 'Enable the end mark', 'compelling-evidence' ), 'type' => 'checkbox', 'default' => '1', 'section' => __( 'End mark', 'compelling-evidence' ),
 				'desc' => __( 'A small symbol that closes the last paragraph of an article, post or reader question.', 'compelling-evidence' ) ],
 			[ 'id' => 'ce_endmark_symbol', 'label' => __( 'Symbol', 'compelling-evidence' ), 'type' => 'select', 'default' => '∎', 'options' => $symbols ],
