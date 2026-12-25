@@ -15,6 +15,10 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.25.1 from v2.25.0
+
+Replace the theme files and purge any page cache.
+
 ## Upgrading to v2.25.0 from v2.24.0
 
 Replace the theme files and purge any page cache.

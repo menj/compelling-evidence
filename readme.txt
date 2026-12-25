@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.25.0
-Stable tag: 2.25.0
+Version: 2.25.1
+Stable tag: 2.25.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -161,6 +161,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.25.1 - December 2026 =
+* Fixes to pullquotes: the automatic picker passes over more reported claims and nested lists, the card keeps clear of the paragraph it quotes, and a WordPress Pullquote block now shows both quote marks.
 
 = 2.25.0 - December 2026 =
 * Every article and post carries a pullquote: one sentence from the piece in a framed card. Theme Options, Reading turns it off or changes the frame colour.
@@ -684,6 +687,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.25.1 =
+Replace the theme files, then purge any page cache.
 
 = 2.25.0 =
 Replace the theme files, then purge any page cache.

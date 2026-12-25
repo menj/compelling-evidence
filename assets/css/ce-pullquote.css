@@ -10,7 +10,7 @@
 	position: relative;
 	margin: 2.5rem 0;
 	padding: 4.75rem 4.25rem;
-	background: rgba(107, 47, 160, 0.2);
+	background: color-mix(in srgb, var(--purple) 20%, transparent);
 	color: var(--white);
 	border: 0;
 	text-align: center;
@@ -28,13 +28,17 @@
 }
 .ce-pq::before,
 .wp-block-pullquote::before {
-	inset: 1.85rem 1.85rem 4.9rem 4.9rem;
-	border-width: 1px 1px 0 0;
+	inset-block: 1.85rem 4.9rem;
+	inset-inline: 4.9rem 1.85rem;
+	border-block-width: 1px 0;
+	border-inline-width: 0 1px;
 }
 .ce-pq::after,
 .wp-block-pullquote::after {
-	inset: 4.9rem 4.9rem 1.85rem 1.85rem;
-	border-width: 0 0 1px 1px;
+	inset-block: 4.9rem 1.85rem;
+	inset-inline: 1.85rem 4.9rem;
+	border-block-width: 0 1px;
+	border-inline-width: 1px 0;
 }
 
 .ce-pq__mark {
@@ -45,14 +49,14 @@
 }
 .ce-pq__mark--open {
 	top: 2.1rem;
-	left: 2rem;
+	inset-inline-start: 2rem;
 }
 .ce-pq__mark--close {
-	right: 2rem;
+	inset-inline-end: 2rem;
 	bottom: 2.1rem;
 }
 
-.ce-pq .ce-pq__text,
+.ce-pq blockquote.ce-pq__text,
 figure.wp-block-pullquote blockquote {
 	margin: 0;
 	padding: 0;
@@ -88,18 +92,20 @@ figure.wp-block-pullquote blockquote {
 	}
 	.ce-pq::before,
 	.wp-block-pullquote::before {
-		inset: 1.1rem 1.1rem 4.1rem 3.9rem;
+		inset-block: 1.1rem 4.1rem;
+		inset-inline: 3.9rem 1.1rem;
 	}
 	.ce-pq::after,
 	.wp-block-pullquote::after {
-		inset: 4.1rem 3.9rem 1.1rem 1.1rem;
+		inset-block: 4.1rem 1.1rem;
+		inset-inline: 1.1rem 3.9rem;
 	}
 	.ce-pq__mark--open {
 		top: 1.3rem;
-		left: 1.3rem;
+		inset-inline-start: 1.3rem;
 	}
 	.ce-pq__mark--close {
-		right: 1.3rem;
+		inset-inline-end: 1.3rem;
 		bottom: 1.3rem;
 	}
 }

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.25.1] - December 2026
+
+### Fixed
+- Fixes to pullquotes: the automatic picker passes over more reported claims and nested lists, the card keeps clear of the paragraph it quotes, and a WordPress Pullquote block now shows both quote marks. Card styles follow the text direction, and the Compelling Evidence card takes its tint from the theme purple.
+
+---
+
 ## [2.25.0] - December 2026
 
 No option key renamed, no stored article text changed.
