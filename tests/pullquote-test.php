@@ -46,6 +46,12 @@ check( 0 === strpos( ce_pullquote_pick( $content ), 'A person who examines' ), '
 $html = '<p>One.</p><blockquote><p>Inside.</p></blockquote><p>Two.</p><p>Three.</p>';
 check( '<p>One.</p><figure></figure><blockquote><p>Inside.</p></blockquote><p>Two.</p><p>Three.</p>' === ce_pullquote_insert( $html, '<figure></figure>', 'Three.' ), 'figure sits between top-level paragraphs' );
 
+$past = '<p>Lead.</p><p>Freud argued that God is an idealised father figure produced by human needs projected onto the cosmos.</p>'
+	. '<ul><li>One<ul><li>Two</li></ul> A line left inside the outer list that is long enough to be taken as a paragraph here.</li></ul>';
+check( '' === ce_pullquote_pick( $past ), 'fallback skips a past claim and a nested list' );
+$three = '<p>One.</p><p>Quoted.</p><p>Three.</p>';
+check( $three . '<figure></figure>' === ce_pullquote_insert( $three, '<figure></figure>', 'Quoted.' ), 'figure keeps clear of its source paragraph' );
+
 $figure = ce_pullquote_markup( 'A plain sentence with bold words in it.', 'bold words' );
 check( false !== strpos( $figure, '<strong>bold words</strong>' ) && ! preg_match( '/<p\b/', $figure ), 'markup' );
 
