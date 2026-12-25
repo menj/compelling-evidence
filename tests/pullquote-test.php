@@ -49,6 +49,9 @@ check( '<p>One.</p><figure></figure><blockquote><p>Inside.</p></blockquote><p>Tw
 $past = '<p>Lead.</p><p>Freud argued that God is an idealised father figure produced by human needs projected onto the cosmos.</p>'
 	. '<ul><li>One<ul><li>Two</li></ul> A line left inside the outer list that is long enough to be taken as a paragraph here.</li></ul>';
 check( '' === ce_pullquote_pick( $past ), 'fallback skips a past claim and a nested list' );
+foreach ( array( 'asserting', 'contending', 'maintaining', 'insisting', 'writing' ) as $verb ) {
+	check( '' === ce_pullquote_pick( "<p>Lead.</p><p>A writer {$verb} that faith is only habit has a great many patient followers in every generation.</p>" ), "fallback skips $verb" );
+}
 $three = '<p>One.</p><p>Quoted.</p><p>Three.</p>';
 check( $three . '<figure></figure>' === ce_pullquote_insert( $three, '<figure></figure>', 'Quoted.' ), 'figure keeps clear of its source paragraph' );
 
