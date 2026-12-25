@@ -15,6 +15,10 @@ This document describes the update steps, the notes for each version that needs 
 
 ---
 
+## Upgrading to v2.25.2 from v2.25.1
+
+Replace the theme files, load any admin page once, then purge any page cache. The content sync gives the Islamic dilemma article its two new links. If you edited that article in WordPress, the sync keeps your text and lists it for review under Theme Options, Tools & Sync; add the two paragraphs by hand from `inc/articles/batch-007.json` if you want them.
+
 ## Upgrading to v2.25.1 from v2.25.0
 
 Replace the theme files and purge any page cache.

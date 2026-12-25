@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.25.2] - December 2026
+
+### Changed
+- The Islamic dilemma article (`islamic-dilemma-quran-and-bible`, `inc/articles/batch-007.json`) links to the full answer on islamicdilemma.info. After the 10:94 paragraph in the muhaymin section, one new paragraph points to the site's reading of 5:48 (`/muslim-response/#muhaymin`). After "What remains of the Islamic dilemma", another points to the whole reply (`/muslim-response/`). No other text changed; the batch-007 checksum in `manifest.json` is updated.
+
+---
+
 ## [2.25.1] - December 2026
 
 ### Fixed
