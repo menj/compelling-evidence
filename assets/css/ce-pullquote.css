@@ -56,8 +56,8 @@
 	bottom: 2.1rem;
 }
 
-.ce-pq.ce-pq blockquote.ce-pq__text,
-figure.wp-block-pullquote.wp-block-pullquote blockquote {
+.ce-pq blockquote.ce-pq__text,
+figure.wp-block-pullquote blockquote {
 	margin: 0;
 	padding: 0;
 	border: 0;
