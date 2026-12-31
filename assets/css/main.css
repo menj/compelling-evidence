@@ -2390,6 +2390,12 @@ main, .ce-footer, .ce-nav { overflow-wrap: break-word; }
 }
 .article-content .wp-block-pullquote p,
 .article-content .has-text-align-center,
-.page-content .has-text-align-center { text-align: center; }
+.article-content .has-text-align-center :is(p, li),
+.page-content .has-text-align-center,
+.page-content .has-text-align-center :is(p, li) { text-align: center; -webkit-hyphens: manual; hyphens: manual; }
 .article-content .has-text-align-right,
-.page-content .has-text-align-right { text-align: right; }
+.page-content .has-text-align-right { text-align: right; -webkit-hyphens: manual; hyphens: manual; }
+.article-content .abstract-box li,
+.article-content .abstract-box li p,
+.page-content .abstract-box li,
+.page-content .abstract-box li p { text-align: start; -webkit-hyphens: manual; hyphens: manual; }
