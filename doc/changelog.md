@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2.25.3] - December 2026
+
+### Changed
+- Running text in articles, pages, answers and the glossary is justified, with hyphenation. Headings, cards and sidebars keep their alignment.
+
+---
+
 ## [2.25.2] - December 2026
 
 ### Changed

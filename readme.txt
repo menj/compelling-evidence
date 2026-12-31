@@ -6,8 +6,8 @@ Author URI: https://menj.blog
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Version: 2.25.2
-Stable tag: 2.25.2
+Version: 2.25.3
+Stable tag: 2.25.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -161,6 +161,9 @@ CE Theme, Copyright 2026 MENJ. Licensed under the GNU GPL, version 3 or later; t
 * Article figures are not bundled. inc/articles/media.json lists each with its source page, creator and licence, and the credit prints under the figure.
 
 == Changelog ==
+
+= 2.25.3 - December 2026 =
+* Running text in articles, pages, answers and the glossary is justified, with hyphenation. Headings, cards and sidebars keep their alignment.
 
 = 2.25.2 - December 2026 =
 * The Islamic dilemma article links to the full answer on islamicdilemma.info.
@@ -690,6 +693,9 @@ Uthmani Quran font replaced with KFGQPC HAFS version (608 glyphs). CE Hadith add
 For the full version history see doc/changelog.md in the theme zip.
 
 == Upgrade Notice ==
+
+= 2.25.3 =
+Replace the theme files, then purge any page cache.
 
 = 2.25.2 =
 Replace the theme files and load any admin page once, so the article takes its two new links. Purge any page cache.

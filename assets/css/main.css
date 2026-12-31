@@ -2379,3 +2379,17 @@ main, .ce-footer, .ce-nav { overflow-wrap: break-word; }
 .form-group select:focus-visible,
 .form-group textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .form-group--check input[type="checkbox"] { width: 24px; height: 24px; }
+
+/* Running text is justified, with hyphenation to keep the word gaps even.
+   Only reading containers, so centred headings, cards and sidebars stay. */
+:is(.article-content, .page-content, .faq-answer-inner, .page-intro-inner, .archive-intro-context) :is(p, li, dd),
+:is(.article-lead, .ce-answer-summary, .glossary-def, .ce-sfaq-a) {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.article-content .wp-block-pullquote p,
+.article-content .has-text-align-center,
+.page-content .has-text-align-center { text-align: center; }
+.article-content .has-text-align-right,
+.page-content .has-text-align-right { text-align: right; }
